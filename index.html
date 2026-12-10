@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biology Ⅱ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet, exam-week focus; nothing competes with the question
+   IDEA a printed exam booklet and index cards: black ink, white paper, hairline rules
+   PICTURE the active card (question, flashcard, or map branch) set large on white
+   COLOUR pure monochrome; right = solid black fill, wrong = dashed and struck through
+   TYPE Inter Tight for display and English, Noto Sans KR for Korean
+   LAYOUT top rule with title, stats and tabs; content column 860px; phone stacks with full-width buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0a0a0a,#f2f2f2);--mut:light-dark(#6b6b6b,#9a9a9a);
+--line:light-dark(#e3e3e3,#272727);--soft:light-dark(#f5f5f5,#151515);--mid:light-dark(#b8b8b8,#555555);
+--inv:light-dark(#ffffff,#0b0b0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+.top{border-bottom:1px solid var(--ink);padding:26px max(4vw,16px) 0;position:sticky;top:0;background:var(--bg);z-index:5}
+.top .in{max-width:860px;margin:0 auto}
+.hd{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+h1{font:700 clamp(26px,4.4vw,38px)/1.05 "Inter Tight","Noto Sans KR",sans-serif;letter-spacing:-.03em;margin:0}
+.sub{margin:6px 0 0;color:var(--mut);font-size:14px}
+.tot{display:flex;gap:22px}
+.tot div{text-align:right}
+.tot b{display:block;font:600 22px/1 "Inter Tight",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tot span{font-size:12.5px;color:var(--mut)}
+.tabs{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+.tab{border:0;background:none;padding:10px 14px 12px;cursor:pointer;font-weight:600;color:var(--mut);border-bottom:2.5px solid transparent;white-space:nowrap;min-height:44px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:24px max(4vw,16px) 64px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:22px}
+.lab{font-weight:600;font-size:14px;margin:0 0 10px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{min-height:42px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:500;font-size:15px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--inv)}
+.chip:focus-visible,.btn:focus-visible,.opt:focus-visible,input:focus-visible,.tab:focus-visible,.ch:focus-visible,.lv button:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:20px}
+.ch{text-align:left;padding:14px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;min-height:44px}
+.ch[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ch b{font:600 16px/1.2 "Inter Tight","Noto Sans KR",sans-serif;display:block;letter-spacing:-.01em}
+.ch small{color:var(--mut);font-size:13px;display:block;margin-top:4px;line-height:1.45}
+.meter{height:4px;border-radius:2px;background:var(--line);margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink)}
+.go{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:48px;padding:10px 22px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--inv);font-weight:600;cursor:pointer}
+.btn.alt,.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost{border-color:var(--line)}
+.btn:hover:not([disabled]){opacity:.85}
+.btn[disabled]{opacity:.35;cursor:default}
+.note{color:var(--mut);font-size:14px;margin:14px 0 0}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.prog{flex:1;height:3px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.cnt{font:500 14px "Inter Tight",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut)}
+.tags{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tag{font-size:12.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut);font-weight:500}
+.tag.f,.tag.s{border-color:var(--ink);color:var(--ink)}
+.q{font:500 clamp(19px,2.6vw,23px)/1.45 "Inter Tight","Noto Sans KR",sans-serif;margin:0 0 20px;letter-spacing:-.015em;white-space:pre-line}
+.q .blank{display:inline-block;min-width:5.5em;border-bottom:2px solid var(--ink);text-align:center;font-weight:700}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;min-height:48px;font:16px/1.45 "Inter Tight","Noto Sans KR",sans-serif}
+.opt .k{flex:none;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;border:1px solid var(--line);font-weight:600;font-size:13px}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt.ok{background:var(--ink);color:var(--inv);border-color:var(--ink)}.opt.ok .k{border-color:var(--inv)}
+.opt.no{border-style:dashed;border-color:var(--ink);text-decoration:line-through;color:var(--mut)}
+.opt.no .k::after{content:"✕"}.opt.no .k{font-size:0}.opt.no .k::after{font-size:13px}
+.opt[disabled]{cursor:default}
+.fill{display:flex;gap:8px;flex-wrap:wrap}
+.fill input{flex:1 1 220px;min-height:50px;font-size:17px;padding:10px 14px;border-radius:10px;border:1px solid var(--mid);background:var(--bg)}
+.fill input.ok{border:2px solid var(--ink)}.fill input.no{border:1.5px dashed var(--ink);text-decoration:line-through}
+textarea{width:100%;min-height:140px;font:16px/1.5 "Inter Tight","Noto Sans KR",sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--mid);background:var(--bg);resize:vertical}
+textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.fb{margin-top:16px;padding:14px 16px;border-radius:0 10px 10px 0;font-size:15px;display:none;background:var(--soft);border-left:3px solid var(--ink)}
+.fb.show{display:block}
+.fb.no{border-left-style:dashed}
+.fb b{display:block;font-size:15px;margin-bottom:4px}
+.fb .no-t::before{content:"✕ "}.fb .ok-t::before{content:"✓ "}
+.fb .ans{font:600 16px "Inter Tight",sans-serif}
+.keys{margin:8px 0 4px;padding-left:20px}
+.keys li{margin:4px 0;font:15px/1.45 "Inter Tight","Noto Sans KR",sans-serif}
+.self{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.score b{font:700 clamp(56px,10vw,84px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
+.score span{font-size:18px;color:var(--mut)}
+.miss{list-style:none;padding:0;margin:16px 0}
+.miss li{padding:12px 0;border-top:1px solid var(--line)}
+.miss .mq{font-size:15px}
+.miss .ma{font:600 15px "Inter Tight","Noto Sans KR",sans-serif;margin-top:4px}
+.miss .me{font-size:14px;color:var(--mut);margin-top:2px}
+.hide{display:none!important}
+kbd{font:12px "Inter Tight",sans-serif;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+/* 단어장 */
+.bins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--ink);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.bin{border:0;border-left:1px solid var(--ink);background:transparent;padding:12px 10px;text-align:left;cursor:pointer;min-height:64px}
+.bin:first-child{border-left:0}
+.bin b{display:block;font:700 24px/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.bin span{font-size:13px}
+.bin[aria-pressed=true]{background:var(--ink);color:var(--inv)}
+.stack{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--line);margin-bottom:20px}
+.stack i{display:block;height:100%}
+.s2{background:var(--ink)}.s1{background:var(--mid)}
+.card{border:1px solid var(--ink);border-radius:16px;min-height:300px;padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center;position:relative;cursor:pointer;user-select:none}
+.card .cm{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.card .term{font:700 clamp(30px,6vw,46px)/1.1 "Inter Tight","Noto Sans KR",sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere}
+.card .ko{font:600 clamp(20px,3.4vw,26px)/1.3 "Noto Sans KR",sans-serif}
+.card .df{font-size:16px;color:var(--mut);max-width:34em;margin:0 auto}
+.card .hint{font-size:13px;color:var(--mut)}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.lv button{min-height:52px;border-radius:10px;border:1px solid var(--ink);background:transparent;font-weight:600;cursor:pointer}
+.lv button.on{background:var(--ink);color:var(--inv)}
+.lv button:nth-child(1){border-style:dashed}
+.cnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.wl{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.wl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.wl .t{font:600 16px "Inter Tight",sans-serif}
+.wl .k2{font-size:15px}
+.wl .d{font-size:13.5px;color:var(--mut);grid-column:1}
+.wl.cover .k2,.wl.cover .d,.wl.coverEn .t,.wl.coverEn .d{filter:blur(6px);cursor:pointer}
+.wl .open .k2,.wl .open .d,.wl .open .t{filter:none}
+.sy{font:600 1.05em "Inter Tight",sans-serif;margin-right:6px}
+.bin b{font-size:26px}.seg button{font-size:16px;min-width:46px}
+.seg{display:flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden;grid-row:span 3;align-self:center}
+.seg button{border:0;border-left:1px solid var(--ink);background:transparent;padding:0 10px;min-height:40px;min-width:44px;font-size:13px;cursor:pointer;white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button.on{background:var(--ink);color:var(--inv)}
+/* 마인드맵 */
+.msearch{width:100%;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--mid);background:var(--bg);font-size:16px;margin-bottom:12px}
+.mroot{border:1px solid var(--ink);border-radius:16px;padding:20px clamp(14px,3vw,24px);margin-bottom:16px}
+.mroot>h2{font:700 clamp(22px,3.6vw,28px)/1.1 "Inter Tight","Noto Sans KR",sans-serif;letter-spacing:-.025em;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mroot>h2 span{font-size:13px;font-weight:500;border:1px solid var(--ink);border-radius:999px;padding:2px 10px;letter-spacing:0}
+.mroot>p{margin:0 0 12px;color:var(--mut);font-size:14px}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:9px;padding-left:16px;border-left:1px solid var(--mid)}
+.tree li{position:relative;margin:6px 0}
+.tree ul>li::before{content:"";position:absolute;left:-16px;top:.85em;width:12px;border-top:1px solid var(--mid)}
+.tree details>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;border:1px solid var(--ink);font-weight:600;min-height:34px}
+.tree details>summary::-webkit-details-marker{display:none}
+.tree details>summary::before{content:"+";font-weight:400;width:10px}
+.tree details[open]>summary::before{content:"−"}
+.tree>li>details>summary{background:var(--ink);color:var(--inv);font-size:16px;padding:7px 14px}
+.tree .lf{font-size:15px;line-height:1.5;padding:2px 0}
+.tree .lf b{font-weight:650}
+.tree .en{color:var(--mut);font-weight:500;font-family:"Inter Tight",sans-serif}
+.bin span{font-size:20px;font-weight:600}
+.tree mark{background:var(--ink);color:var(--inv);padding:0 2px}
+@media(max-width:600px){.panel{padding:16px}.go .btn{flex:1 1 100%}.nav .btn{flex:1}.top{padding-top:18px;position:static}.tot{width:100%;justify-content:flex-start}.tot div{text-align:left}.bin b{font-size:20px}.bin{padding:10px 8px}.wl li{grid-template-columns:1fr}.seg{grid-row:auto;justify-self:start}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="hd">
+    <div><h1>Biology Ⅱ</h1><p class="sub">Ch.26 바이러스 · 41 호르몬 · 46 발생 · 47 면역</p></div>
+    <div class="tot"><div><b id="tSolved">0</b><span>푼 문제</span></div><div><b id="tAcc">–</b><span>정답률</span></div><div><b id="tWrong">0</b><span>오답노트</span></div><div><b id="tWords">0</b><span>다 외운 단어</span></div></div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="quiz" aria-selected="true">퀴즈</button>
+    <button class="tab" role="tab" data-tab="words" aria-selected="false">단어장</button>
+    <button class="tab" role="tab" data-tab="map" aria-selected="false">마인드맵</button>
+  </nav>
+</div></header>
+
+<main>
+<div id="pQuiz">
+<section id="vHome" class="panel">
+  <p class="lab">챕터</p>
+  <div class="chs" id="chs"></div>
+  <p class="lab">문제 유형</p>
+  <div class="row" id="modes">
+    <button class="chip" data-m="mix" aria-pressed="true">섞어서</button>
+    <button class="chip" data-m="mcq" aria-pressed="false">객관식만</button>
+    <button class="chip" data-m="fill" aria-pressed="false">빈칸만</button>
+    <button class="chip" data-m="essay" aria-pressed="false">서술형</button>
+    <button class="chip" data-m="vocab" aria-pressed="false">단어 퀴즈</button>
+  </div>
+  <p class="lab">범위</p>
+  <div class="row" id="scope">
+    <button class="chip" data-h="1" aria-pressed="true">기출 포인트 위주</button>
+    <button class="chip" data-h="0" aria-pressed="false">전체</button>
+  </div>
+  <p class="note" style="margin:-10px 0 20px">기출 포인트: 바이러스 전체, 호르몬, MHC, T/B cell, 항체 구조(disulfide, V/C region), jelly coat, lytic/lysogenic, epidemic/pandemic, 모든 단어</p>
+  <p class="lab">문제 수</p>
+  <div class="row" id="nums">
+    <button class="chip" data-n="5" aria-pressed="false">5문제 · 2분</button>
+    <button class="chip" data-n="10" aria-pressed="true">10문제 · 5분</button>
+    <button class="chip" data-n="20" aria-pressed="false">20문제</button>
+    <button class="chip" data-n="999" aria-pressed="false">전부</button>
+  </div>
+  <div class="go">
+    <button class="btn" id="bStart">시작하기</button>
+    <button class="btn alt" id="bWrong">오답노트 다시 풀기</button>
+    <button class="btn ghost" id="bReset">기록 지우기</button>
+  </div>
+  <p class="note">처음 보는 문제를 먼저 내고, 틀린 문제는 오답노트에 쌓여요. 맞히면 노트에서 빠져요. 단축키: <kbd>1</kbd>–<kbd>5</kbd> 보기 선택, <kbd>Enter</kbd> 확인/다음</p>
+  <p class="note hide" id="resetAsk">퀴즈 기록을 정말 지울까요? <button class="chip" id="bResetYes">네, 지우기</button> <button class="chip" id="bResetNo">취소</button></p>
+</section>
+
+<section id="vQuiz" class="panel hide">
+  <div class="bar"><div class="prog"><i id="pg"></i></div><span class="cnt" id="cnt"></span></div>
+  <div class="tags" id="tags"></div>
+  <p class="q" id="q"></p>
+  <div id="area"></div>
+  <div class="fb" id="fb"></div>
+  <div class="nav">
+    <button class="btn ghost" id="bQuit">그만하기</button>
+    <button class="btn hide" id="bNext">다음</button>
+  </div>
+</section>
+
+<section id="vDone" class="panel hide">
+  <div class="score"><b id="sc"></b><span id="scS"></span></div>
+  <p id="scMsg" style="margin:0"></p>
+  <ul class="miss" id="miss"></ul>
+  <div class="go">
+    <button class="btn" id="bAgain">같은 설정으로 한 번 더</button>
+    <button class="btn alt" id="bRetryMiss">틀린 것만 다시</button>
+    <button class="btn ghost" id="bHome">처음으로</button>
+  </div>
+</section>
+</div>
+
+<div id="pWords" class="hide">
+  <div class="bins" id="bins"></div>
+  <div class="stack" id="wstack"></div>
+  <div class="row" id="wch"></div>
+  <div class="row">
+    <button class="chip" id="wvCard" aria-pressed="true">카드로 외우기</button>
+    <button class="chip" id="wvList" aria-pressed="false">목록 보기</button>
+    <button class="chip" id="wDir" aria-pressed="false">영어 가리기</button>
+    <button class="chip" id="wShuf">섞기</button>
+  </div>
+  <div id="wCardBox">
+    <div class="card" id="wcard" tabindex="0"></div>
+    <div class="lv" id="wlv">
+      <button data-l="0" aria-label="못외움"><span class="sy">✕</span>못외움</button>
+      <button data-l="1" aria-label="반정도"><span class="sy">△</span>반정도</button>
+      <button data-l="2" aria-label="다외움"><span class="sy">○</span>다외움</button>
+    </div>
+    <div class="cnav">
+      <button class="btn ghost" id="wPrev">이전</button>
+      <span class="cnt" id="wpos"></span>
+      <button class="btn ghost" id="wNext">다음</button>
+    </div>
+    <p class="note">카드를 누르면 가린 쪽이 보여요. ○ 다외움 · △ 반정도 · ✕ 못외움 중 하나를 누르면 다음 카드로 넘어가요. 단축키: <kbd>Space</kbd> 뒤집기, <kbd>1</kbd> ✕, <kbd>2</kbd> △, <kbd>3</kbd> ○, <kbd>←</kbd><kbd>→</kbd> 이동</p>
+  </div>
+  <div id="wListBox" class="hide">
+    <div class="row"><button class="chip" id="wCover" aria-pressed="false">뜻 가리기</button></div>
+    <ul class="wl" id="wl"></ul>
+  </div>
+  <p class="note hide" id="wEmpty">이 칸에는 아직 단어가 없어요.</p>
+</div>
+
+<div id="pMap" class="hide">
+  <input class="msearch" id="msq" type="search" placeholder="마인드맵에서 찾기 (예: MHC, prophage, TSH)" autocomplete="off">
+  <div class="row" id="mch"></div>
+  <div class="row">
+    <button class="chip" id="mOpen">모두 펼치기</button>
+    <button class="chip" id="mClose">모두 접기</button>
+  </div>
+  <div id="mapBox"></div>
+</div>
+</main>
+
+<script>
+{
+const CH={26:"Ch.26 Viruses",41:"Ch.41 Chemical Signals",46:"Ch.46 Development",47:"Ch.47 Immunity"};
+const CHK={26:"바이러스",41:"동물의 화학신호(호르몬)",46:"동물의 발생",47:"면역"};
+
+/* Multiple choice: [chapter, question, [options], correct index, 해설] */
+const M=[
+[26,"Which of the following best describes a virus?",["A prokaryotic cell lacking a nucleus","An infectious particle consisting of genes packaged in a protein coat","An infectious protein with no nucleic acid","A free-living cell that carries out its own metabolism","A eukaryotic parasite with a cell wall"],1,"바이러스 = 단백질 껍질(capsid)에 싸인 유전자. 세포가 아니고, 숙주 밖에서는 증식·대사를 못 해요."],
+[26,"Capsids are built from protein subunits called",["capsomeres","glycoproteins","prophages","spacers","prions"],0,"capsid는 capsomere라는 단백질 소단위로 만들어져요."],
+[26,"Viral envelopes are derived from",["the viral capsid","the bacterial cell wall","the host cell's membrane and contain both viral and host molecules","viral ribosomes","the nuclear lamina only"],2,"envelope는 숙주 세포막에서 유래해서 바이러스 분자와 숙주 분자가 함께 들어 있어요."],
+[26,"Which statement about viral genomes is FALSE?",["They may be double-stranded DNA","They may be single-stranded RNA","They may be linear or circular","They contain between three and several thousand genes","Every virus contains both DNA and RNA in its genome"],4,"바이러스 유전체는 DNA 아니면 RNA 하나만 있어요(ds/ss, 선형/원형). 둘 다 갖지는 않아요."],
+[26,"Viruses are described as obligate intracellular parasites because they",["can only reproduce within a host cell","always kill their host immediately","have their own ribosomes","can be killed by antibiotics","carry out metabolism outside cells"],0,"obligate intracellular parasite(절대 세포내 기생체) = 숙주 세포 안에서만 증식할 수 있다는 뜻이에요."],
+[26,"The limited number of host cell types that a virus can infect is called its",["capsid","host range","lysogeny","latency","epitope"],1,"host range: 바이러스가 감염시킬 수 있는 숙주 세포의 제한된 범위예요."],
+[26,"During viral replication, which of the following is NOT supplied by the host cell?",["Ribosomes","tRNAs","ATP","Amino acids","The viral genome"],4,"바이러스는 숙주의 효소, ribosome, tRNA, 아미노산, ATP를 빌려 써요. 유전체만 바이러스가 직접 가져와요."],
+[26,"A phage that reproduces ONLY by the lytic cycle is called a",["temperate phage","prophage","virulent phage","provirus","retrovirus"],2,"lytic cycle만 하면 virulent phage(독성 파지), 두 가지 다 할 수 있으면 temperate phage(온건성 파지)예요."],
+[26,"A temperate phage differs from a virulent phage in that a temperate phage",["cannot inject its DNA","can use both the lytic and lysogenic cycles","has an RNA genome","lacks a capsid","only infects eukaryotes"],1,"temperate phage는 lytic과 lysogenic 두 방식을 모두 쓸 수 있어요."],
+[26,"In the lysogenic cycle, phage DNA that is integrated into the bacterial chromosome is called a",["provirus","plasmid","prophage","capsomere","spacer"],2,"세균 염색체에 끼어든 phage DNA = prophage. 동물 세포에 끼어든 바이러스 DNA는 provirus예요."],
+[26,"What typically causes a prophage to exit the bacterial chromosome and switch to the lytic cycle?",["An environmental signal","Cell division alone","Binding of antibodies","Reverse transcription","Loss of the capsid"],0,"방사선, 특정 화학물질 같은 environmental signal이 오면 lytic cycle로 바뀌어요."],
+[26,"Correct order of the lytic cycle:",["Entry → attachment → assembly → synthesis → release","Attachment → entry → synthesis → assembly → release","Attachment → synthesis → entry → release → assembly","Synthesis → attachment → entry → assembly → release","Entry → synthesis → attachment → release → assembly"],1,"Attachment → entry(host DNA 분해) → 유전체·단백질 synthesis → assembly → release(용균) 순서예요."],
+[26,"Which of the following is NOT a bacterial defense against phages?",["Mutant surface proteins that phages cannot recognize","Restriction enzymes","The CRISPR-Cas system","Production of antibodies","Cutting foreign DNA at specific sequences such as GAATTC"],3,"세균의 방어: 표면 단백질 돌연변이, restriction enzyme, CRISPR-Cas. 항체는 척추동물만 만들어요."],
+[26,"In the CRISPR-Cas system, each spacer sequence between the repeats corresponds to",["a bacterial ribosomal gene","DNA from a phage that previously infected the cell","a host plasmid origin","a Cas protein gene","human DNA"],1,"spacer = 예전에 침입했던 phage의 DNA 조각을 저장해 둔 기억이에요. Cas 단백질이 이걸로 다시 들어온 phage를 잘라요."],
+[26,"Retroviruses such as HIV use which enzyme to make DNA from their RNA genome?",["DNA polymerase I","RNA polymerase","Reverse transcriptase","Restriction enzyme","Ligase only"],2,"retrovirus는 reverse transcriptase(역전사효소)로 RNA를 DNA로 바꿔요."],
+[26,"Viral DNA that is permanently integrated into the chromosome of an animal host cell (e.g., HIV) is called a",["prophage","provirus","prion","capsid","plasmid"],1,"provirus는 숙주 유전체에 영구히 남아요. prophage(세균)와 비교해서 자주 나와요."],
+[26,"The RNA transcribed from an HIV provirus functions as",["only tRNA","only rRNA","both mRNA for viral proteins and genomes for new virus particles","a primer for host DNA replication","a ribozyme that destroys the host"],2,"provirus에서 전사된 RNA는 (1) 바이러스 단백질용 mRNA, (2) 새 바이러스 유전체, 두 가지로 쓰여요. 전사는 숙주의 RNA polymerase가 해요."],
+[26,"Which statement about treating viral infections is correct?",["Antibiotics cure most viral infections","Vaccines can prevent certain viral illnesses, and antiviral drugs can treat but not cure them","Antiviral drugs completely eliminate all viruses","Vaccines treat infections after symptoms appear","Viruses are killed by penicillin"],1,"항생제는 바이러스에 효과가 없어요. 백신은 예방하고, 항바이러스제는 치료는 돕지만 완치는 못 해요."],
+[26,"According to the lecture, about 75% of new human diseases originate from",["mutation of bacterial genomes","spread of existing viruses from other animals","prions in food","spread from small isolated human populations","plant viruses"],1,"신종 바이러스가 나오는 경로 3가지 중 다른 동물에서 넘어오는 경우가 신종 인간 질병의 75%예요."],
+[26,"Type A influenza viruses are classified by which two surface proteins?",["Hemagglutinin (H) and neuraminidase (N)","Capsomere and spacer","Reverse transcriptase and integrase","Perforin and granzyme","PrP and BMP-4"],0,"인플루엔자 A의 아형은 H(hemagglutinin)와 N(neuraminidase)으로 나눠요. 예: H1N1."],
+[26,"Which pairing of influenza subtype and outbreak is correct?",["H1N1 — Spanish Flu (1918) and Swine Flu (2009)","H5N1 — Hong Kong Flu (1968)","H3N2 — Bird Flu (2004)","H2N2 — Swine Flu (2009)","H7N7 — Spanish Flu (1918)"],0,"H1N1: 스페인 독감 1918 + 신종플루 2009 / H2N2: 아시아 독감 1957 / H3N2: 홍콩 독감 1968 / H5N1: 조류독감 2004."],
+[26,"Which statement about plant viruses is correct?",["Most plant viruses have a DNA genome","Most plant viruses have an RNA genome","Plant viruses cannot be inherited","Plant viruses only cause root damage","Plant viruses infect through intact cell walls"],1,"대부분의 식물 바이러스는 RNA 유전체를 가져요. 알려진 식물 바이러스 질병은 2,000가지가 넘어요."],
+[26,"A plant inheriting a virus from its parent is an example of",["horizontal transmission","vertical transmission","lysogeny","antigenic variation","transduction"],1,"vertical = 부모에게서 물려받는 경우. horizontal = 손상된 세포벽을 통해 외부에서 들어오는 경우."],
+[26,"How does prion PrP differ from normal cellular PrP?",["It has a different amino acid sequence","It is rich in β-pleated sheets instead of α-helices, with the same amino acid sequence","It contains RNA","It is made only by bacteria","It is rich in α-helices instead of β-sheets"],1,"아미노산 서열은 같고 접힘만 달라요. 정상 PrP는 α-helix가 많고, prion PrP는 β-sheet가 많아요."],
+[26,"Prions propagate by",["replicating their DNA","causing normal cellular PrP to refold into prion PrP","reverse transcription","lysogeny","budding from the host membrane"],1,"prion은 정상 PrP를 prion 형태로 다시 접히게 만들어서 번져요. 그래서 응집체가 계속 쌓여요."],
+[26,"Which disease is NOT caused by prions?",["Scrapie in sheep","Mad cow disease","Creutzfeldt-Jakob disease","AIDS","All of the above are prion diseases"],3,"prion 질병: scrapie(양), 광우병, CJD(사람). AIDS는 HIV(retrovirus) 때문이에요."],
+[26,"Zika virus poses a particular danger because it",["causes hemorrhagic fever","infects neural cells and harms fetal brain development","is a prion","infects only plants","is spread by contaminated blood only"],1,"Zika는 모기가 옮기고 1947년 우간다에서 처음 확인됐어요. 신경세포를 감염시켜 태아 뇌 발달에 위험해요."],
+[26,"Ebola virus causes",["hemorrhagic fever, an often fatal illness","situs inversus","African sleeping sickness","scrapie","hay fever"],0,"Ebola = 출혈열. 2014년 대유행 때 2016년까지 11,000명 넘게 사망했어요."],
+[26,"A (+)ssRNA virus differs from a (−)ssRNA virus in that the (+)ssRNA genome",["must first be reverse transcribed","can directly serve as mRNA and be translated","cannot be translated at all","is double-stranded","is always integrated into the host genome"],1,"(+)ssRNA는 그 자체가 mRNA라서 바로 번역돼요. (−)ssRNA는 먼저 상보적인 RNA로 전사해야 해요."],
+
+[41,"Signaling in which secreted molecules diffuse and act on NEARBY target cells is",["endocrine signaling","paracrine signaling","autocrine signaling","neuroendocrine signaling","pheromone signaling"],1,"paracrine = 근처 세포. autocrine = 분비한 세포 자신. endocrine = 혈액을 타고 멀리 감."],
+[41,"In autocrine signaling, secreted molecules act on",["distant cells via the blood","the secreting cell itself","neurons across a synapse","other individuals","plant cells"],1,"autocrine은 분비한 세포 자신에게 작용해요."],
+[41,"Neurosecretory cells releasing neurohormones that travel in the bloodstream is an example of",["synaptic signaling","paracrine signaling","neuroendocrine signaling","autocrine signaling","exocrine secretion"],2,"neuroendocrine: 신경분비세포가 neurohormone을 혈액으로 분비해요. 예: ADH, oxytocin."],
+[41,"Pheromones are chemicals that",["act only inside the cell that made them","are released into the environment to communicate with members of the same species","are carried only by lymph","are digestive enzymes","are only produced by plants"],1,"pheromone은 환경으로 분비돼요. 먹이로 가는 길 표시, 영역 표시, 포식자 경고, 짝 유인에 쓰여요."],
+[41,"Where are the receptors for lipid-soluble hormones such as steroids usually located?",["On the plasma membrane","In the cytoplasm or nucleus","In the cell wall","In the extracellular matrix","On ribosomes only"],1,"지용성 호르몬은 세포막을 통과해서 세포질이나 핵의 수용체에 붙고, 주로 유전자 발현을 조절해요."],
+[41,"A water-soluble hormone typically affects its target cell by",["diffusing through the membrane to bind DNA","binding a plasma membrane receptor and triggering a signal transduction pathway","being converted to a steroid","entering through gap junctions","binding to the nuclear envelope"],1,"수용성 호르몬은 세포막을 못 지나가서 막 수용체에 붙고 신호전달 경로를 시작해요."],
+[41,"Which hormone is classified as a steroid?",["Insulin","Epinephrine","Cortisol","Oxytocin","Glucagon"],2,"화학적 분류: polypeptide(insulin, glucagon, oxytocin) / amine(epinephrine, thyroxine) / steroid(cortisol, testosterone, estradiol)."],
+[41,"The same hormone can have different effects on different target cells because the cells have",["different genomes","different receptors or different signal transduction pathways","no receptors","different blood types","different mitochondria"],1,"같은 호르몬이라도 수용체나 신호전달 경로가 다르면 반응이 달라져요. 예: epinephrine의 fight-or-flight."],
+[41,"Epinephrine's multiple effects form the basis of the",["rest-and-digest response","fight-or-flight response","inflammatory response","lysogenic response","cortical reaction"],1,"epinephrine은 간에서 glycogen 분해, 장 혈관 수축, 골격근 혈관 확장 같은 fight-or-flight 반응을 일으켜요."],
+[41,"Which is an EXOCRINE gland?",["Thyroid gland","Parathyroid gland","Salivary gland","Pituitary gland","Pineal gland"],2,"내분비샘은 관이 없고(ductless), 외분비샘(침샘 등)은 관이 있어서 몸 표면이나 체강으로 분비해요."],
+[41,"A negative feedback loop",["reinforces a stimulus to produce a greater response","inhibits a response by reducing the initial stimulus","has no effect on hormone levels","is found only in plants","always involves the nervous system"],1,"negative feedback은 처음 자극을 줄여서 과도한 반응을 막아요. positive feedback은 자극을 더 키워요."],
+[41,"Which is an example of POSITIVE feedback?",["Thyroid hormone inhibiting TSH release","Insulin lowering blood glucose","Oxytocin stimulating uterine contractions during childbirth, which stimulates more oxytocin release","PTH raising blood calcium until it normalizes","Glucagon raising blood glucose"],2,"분만 중 oxytocin과 젖 분비가 대표적인 positive feedback이에요."],
+[41,"In the regulation of blood glucose, insulin",["is secreted by alpha cells and raises blood glucose","is secreted by beta cells and lowers blood glucose","is secreted by the adrenal medulla","is a steroid hormone","stimulates glycogen breakdown"],1,"이자의 β세포는 insulin을 분비해서 혈당을 낮추고, α세포는 glucagon을 분비해서 혈당을 올려요."],
+[41,"ADH and oxytocin are",["made by the anterior pituitary","made by hypothalamic neurosecretory cells and released from the posterior pituitary","steroid hormones from the adrenal cortex","released into portal vessels to reach the anterior pituitary","made by the thyroid"],1,"후엽 호르몬은 시상하부에서 만들어지고 축삭을 따라 후엽으로 가서 분비돼요."],
+[41,"The target of ADH is",["mammary glands","kidney tubules","thyroid gland","liver","melanocytes"],1,"ADH는 신장 세뇨관에 작용해서 물 재흡수를 늘려요. oxytocin은 유선과 자궁 근육에 작용해요."],
+[41,"Hypothalamic releasing and inhibiting hormones reach the anterior pituitary through",["axons","portal vessels","lymph","ducts","the cerebrospinal fluid"],1,"시상하부의 releasing/inhibiting hormone은 portal vessels를 타고 전엽으로 가요."],
+[41,"Which anterior pituitary hormones have NONTROPIC effects only?",["FSH and LH","TSH and ACTH","Prolactin and MSH","GH only","ADH and oxytocin"],2,"tropic만 하는 것: FSH, LH, TSH, ACTH / nontropic만 하는 것: Prolactin, MSH / 둘 다 하는 것: GH."],
+[41,"Which anterior pituitary hormone has BOTH tropic and nontropic effects?",["TSH","ACTH","Prolactin","Growth hormone (GH)","MSH"],3,"GH는 간에 작용해서 IGF를 분비하게 하고(tropic), 직접 대사에도 작용해요(nontropic)."],
+[41,"Correct order in the thyroid hormone cascade:",["TSH → TRH → T3/T4","TRH (hypothalamus) → TSH (anterior pituitary) → T3/T4 (thyroid)","T3/T4 → TSH → TRH","ACTH → TSH → T4","TRH → ACTH → cortisol"],1,"TRH(시상하부) → TSH(전엽) → T3/T4(갑상샘). 그다음 T3/T4가 TRH와 TSH 분비를 억제해요(음성 피드백)."],
+[41,"With insufficient dietary iodine, what happens?",["Thyroid hormone levels rise and TSH falls","Thyroid hormone levels fall and the pituitary continues to secrete TSH","TRH secretion stops","The adrenal glands enlarge","GH secretion stops"],1,"thyroid hormone은 몸에서 만드는 유일한 iodine 함유 분자예요. iodine이 부족하면 TH가 낮고 TSH가 계속 분비돼요(goiter)."],
+[41,"Which symptom is characteristic of HYPERthyroidism?",["Feeling cold","Constipation","Unintentional weight loss and intolerance for heat","Dry skin and fluid retention","Depression and weight gain"],2,"항진증: 떨림, 빠른 심박, 열 못 견딤, 체중 감소, 땀 / 저하증: 추위 탐, 변비, 건조한 피부, 피로."],
+[41,"The liver responds to growth hormone by releasing",["insulin","insulin-like growth factors (IGFs)","glucagon","bile only","thyroxine"],1,"GH를 받은 간이 IGF를 분비하고, IGF가 뼈와 연골 성장을 촉진해요. GH 과다는 gigantism, 결핍은 dwarfism."],
+[41,"Parathyroid hormone (PTH) acts to",["lower blood calcium","raise blood calcium, aided by activated vitamin D","lower blood glucose","raise metabolic rate","stimulate milk production"],1,"PTH는 뼈와 신장에 작용하고, vitamin D 활성화로 장의 Ca²⁺ 흡수를 늘려서 혈중 칼슘을 올려요."],
+[41,"In a long-term stress response, the adrenal cortex secretes",["epinephrine and norepinephrine","glucocorticoids (e.g., cortisol) and mineralocorticoids (e.g., aldosterone) under ACTH control","melatonin","oxytocin","insulin"],1,"단기 스트레스: 부신 수질에서 epinephrine/norepinephrine(신경 자극) / 장기 스트레스: 부신 피질에서 cortisol, aldosterone(ACTH 자극)."],
+[41,"Which statement about sex hormones is correct?",["Androgens are found only in males","Estrogens are found only in females","Androgens, estrogens, and progesterone are found in both sexes but in different proportions","Sex hormones are produced only by the pituitary","Progesterone is a polypeptide"],2,"세 가지 성호르몬 모두 남녀에게 다 있고 비율만 달라요. 주로 생식소(정소·난소)에서 만들어요."],
+[41,"In an XY embryo, anti-Müllerian hormone (AMH)",["promotes development of the oviduct","causes the female (Müllerian) duct to regress","is produced by the ovary","stimulates uterus formation","is a thyroid hormone"],1,"정소가 testosterone(Wolffian duct 발달)과 AMH(Müllerian duct 퇴화)를 분비해요. 남성 호르몬이 없으면 여성으로 발달해요."],
+[41,"Diethylstilbestrol (DES) is an example of",["an antiviral drug","an endocrine disruptor that interferes with the estrogen pathway","a thyroid hormone","a pheromone","a vaccine"],1,"DES는 합성 estrogen이에요. 복용한 산모의 딸에게서 생식기 이상과 자궁경부·질암 위험이 높아졌어요."],
+[41,"The pineal gland secretes",["melatonin, which is involved in biological rhythms","cortisol","TSH","oxytocin","PTH"],0,"송과샘 → melatonin → 생체리듬(수면)."],
+
+[46,"Fertilization is the formation of",["a haploid zygote from two diploid gametes","a diploid zygote from a haploid egg and sperm","a blastula","a gastrula","a triploid embryo"],1,"수정 = 반수체(n) 난자 + 반수체 정자 → 이배체(2n) 접합자."],
+[46,"In the sea urchin, the acrosomal reaction involves",["release of hydrolytic enzymes from the acrosome that digest the jelly coat","cortical granules fusing with the plasma membrane","Ca²⁺ leaving the egg","formation of the gray crescent","cleavage of the zygote"],0,"정자 acrosome의 가수분해효소가 jelly coat를 녹이고, actin으로 acrosomal process가 뻗어 나와요."],
+[46,"The cortical reaction",["is the fast block to polyspermy caused by Na⁺ influx","is triggered by Ca²⁺ release and forms the fertilization envelope, a slow block to polyspermy","occurs before sperm binding","digests the jelly coat","occurs only in mammals"],1,"Ca²⁺ 파동 → cortical granule이 내용물 분비 → fertilization envelope 형성 → slow block to polyspermy."],
+[46,"Egg activation following fertilization is characterized by",["a drop in Ca²⁺","increased rates of cellular respiration and protein synthesis","synthesis of new mRNAs required for activation","immediate gastrulation","loss of the plasma membrane"],1,"Ca²⁺가 급증하면 호흡과 단백질 합성이 증가해요. 활성화에 필요한 단백질과 mRNA는 난자에 이미 들어 있어요."],
+[46,"In mammals, the extracellular matrix of the egg that sperm must reach is the",["jelly coat","vitelline layer","zona pellucida","trophoblast","chorion"],2,"포유류 정자는 follicle cells를 지나 zona pellucida에 도달해요. 첫 분열은 12–36시간 뒤에 일어나요."],
+[46,"Cleavage is best described as",["cell growth without division","rapid cell division without growth","formation of germ layers","organ formation","programmed cell death"],1,"cleavage = 성장 없는 빠른 세포분열. 이때 생긴 세포가 blastomere, 공 모양 배아가 blastula, 그 안의 빈 공간이 blastocoel이에요."],
+[46,"The fluid-filled cavity of a blastula is the",["archenteron","blastopore","blastocoel","coelom","amniotic cavity"],2,"blastocoel = 포배강. archenteron = 원장(원시 소화관), blastopore = 원구."],
+[46,"In a frog egg, the vegetal pole",["has less yolk than the animal pole","has more yolk than the animal pole","has no yolk","becomes the head","is where the sperm always enters"],1,"식물극(vegetal)에 난황이 많고, 동물극(animal)에 난황이 적어요."],
+[46,"The gray crescent in a frog zygote",["forms at the point of sperm entry","forms opposite the point of sperm entry by cortical rotation and marks the future dorsal side","marks the future ventral side","is where yolk accumulates","forms during gastrulation"],1,"cortical rotation으로 정자가 들어온 곳 반대편에 gray crescent가 생기고, 여기가 미래의 등쪽(dorsal)이 돼요."],
+[46,"Gastrulation produces",["a hollow ball of cells","a three-layered embryo with a primitive gut","the neural tube","limb buds","a zygote"],1,"gastrulation → gastrula: ectoderm, mesoderm, endoderm 세 배엽과 원시 소화관(archenteron)이 생겨요."],
+[46,"In frog gastrulation, invagination begins at the",["vegetal pole","dorsal lip of the blastopore, where the gray crescent formed","animal pole","ventral side","neural plate"],1,"등쪽 원구순(dorsal lip of blastopore)에서 함입(invagination)이 시작되고, involution으로 세포가 안쪽으로 들어가요."],
+[46,"In chick gastrulation, the thickened midline through which epiblast cells move inward is the",["blastopore","primitive streak","notochord","neural crest","yolk plug"],1,"닭에서는 epiblast 세포가 primitive streak을 통해 안으로 이동해요. hypoblast는 배아 자체에는 기여하지 않아요."],
+[46,"Which statement about chick hypoblast cells is correct?",["They form the entire embryo","They form the neural tube","They contribute to the yolk sac and yolk–embryo connection but not to the embryo itself","They form the primitive streak","They become the trophoblast"],2,"hypoblast는 난황을 둘러싼 주머니와 연결부를 만들고, 배아 자체에는 기여하지 않아요."],
+[46,"In the human blastocyst, the trophoblast",["develops into the embryo","initiates implantation and does not contribute to the embryo","is the inner cell mass","forms the neural tube","forms the notochord"],1,"inner cell mass는 배아가 되고, trophoblast(바깥 상피층)는 착상을 시작하고 chorion을 만들어요."],
+[46,"Which extraembryonic membrane disposes of waste and contributes to gas exchange?",["Amnion","Chorion","Yolk sac","Allantois","Trophoblast"],3,"chorion = 기체 교환 / amnion = 양수를 감쌈 / yolk sac = 난황을 감쌈 / allantois = 노폐물 처리 + 기체 교환."],
+[46,"Which group of animals are amniotes?",["Fish, amphibians, and birds","Birds, other reptiles, and mammals","Only mammals","Insects and mammals","Amphibians and reptiles"],1,"양막류 = 조류, 파충류, 포유류. 껍질 안이나 자궁 안의 액체 주머니에서 발생해요."],
+[46,"In placental mammals, blood cells are first produced by the",["chorion","amnion","yolk sac","allantois","notochord"],2,"태반 포유류에서는 yolk sac이 혈구를 만들고, 그 혈구가 배아로 이동해요."],
+[46,"Neurulation begins when the notochord, formed from dorsal mesoderm, signals the overlying ectoderm to form the",["neural plate","somites","archenteron","limb bud","coelom"],0,"notochord(척삭)가 위쪽 ectoderm을 유도(induction)해서 neural plate를 만들고, 이게 neural tube가 돼요."],
+[46,"The neural tube develops into the",["peripheral nerves and skull bones","central nervous system (brain and spinal cord)","notochord","gut","skin only"],1,"neural tube는 CNS(뇌와 척수)가 돼요. neural crest 세포가 신경, 치아 일부, 두개골 등을 만들어요."],
+[46,"Neural crest cells",["become the notochord","migrate through the body and form nerves, parts of teeth, and skull bones","form the yolk sac","remain in the neural tube","are found only in invertebrates"],1,"neural crest 세포는 신경관을 따라 생겨서 몸 곳곳으로 이동해요."],
+[46,"In adult vertebrates, the notochord",["becomes the spinal cord","disappears but contributes to parts of the disks between vertebrae","becomes the heart","forms the skin","remains as a large rod"],1,"notochord는 태어나기 전에 사라지지만 추간판(척추뼈 사이 디스크) 일부가 돼요."],
+[46,"Convergent extension is a morphogenetic movement in which",["cells die","cells of a tissue become narrower and longer","cells divide without growth","the blastocoel expands","cilia beat"],1,"convergent extension: 세포 기어가기(lamellipodia)로 조직이 좁고 길어져요."],
+[46,"Which correctly describes the role of the cytoskeleton during neurulation?",["Microtubules lengthen cells along the dorsal–ventral axis and actin filaments help the neural plate bend inward","Only cell walls change shape","Cytoskeleton is not involved","Ribosomes push cells apart","Cilia fold the neural tube"],0,"microtubule은 세포를 늘리고, apical 쪽 actin filament가 수축해서 쐐기 모양을 만들어 neural plate가 접혀요."],
+[46,"Removal of excess neurons and of a tadpole's tail during development occurs by",["necrosis","apoptosis (programmed cell death)","gastrulation","induction","cleavage"],1,"apoptosis = 예정된 세포 죽음. 남는 뉴런을 없애고, 올챙이 꼬리가 사라지는 것도 이 과정이에요."],
+[46,"The process by which a cell becomes committed to a particular fate is",["differentiation","determination","cleavage","morphogenesis","induction"],1,"determination = 운명이 정해지는 것(결정). differentiation = 그 결과 구조와 기능이 특화되는 것(분화)."],
+[46,"Different cell types in a multicellular organism arise mainly because",["they have different genomes","they express different sets of genes","they lose chromosomes","they have different numbers of mitochondria","they come from different zygotes"],1,"모든 세포는 같은 유전체를 갖고, 다른 유전자 세트를 발현해서 세포 종류가 달라져요."],
+[46,"Maternal substances in the egg that influence the development of early cells are called",["inductive signals","cytoplasmic determinants","morphogens only","antigens","positional information"],1,"cytoplasmic determinants: 난자 세포질에 고르지 않게 분포해서 초기 분열 때 세포마다 다르게 나뉘어요."],
+[46,"In C. elegans, P granules",["determine muscle fate","act as cytoplasmic determinants that fix germ cell fate and are partitioned into the posterior-most cells","are found in the anterior cells","are proteins only","disappear before the 4-cell stage"],1,"P granule(RNA+단백질 복합체)은 첫 분열 전에 뒤쪽(posterior)으로 이동해서 생식세포 운명을 정해요."],
+[46,"In the frog embryo, when is the dorsal–ventral axis determined?",["During oogenesis","At fertilization","At gastrulation","At neurulation","After hatching"],1,"전후(anterior-posterior)축은 난자 형성 때, 등배(dorsal-ventral)축은 수정 때 정해져요."],
+[46,"In mammals, embryonic cells remain totipotent until about the",["2-cell stage","eight-cell stage","blastula stage","late gastrula stage","neurula stage"],1,"포유류는 8세포기까지 전능성이 유지돼요. 일반적으로 조직별 운명은 late gastrula 때 고정돼요."],
+[46,"In Spemann's experiment, a frog egg was constricted so that one half lacked the gray crescent. That half",["developed normally","became a 'belly piece' of ventral cells","formed two embryos","formed only neural tissue","died immediately"],1,"gray crescent가 없는 쪽은 belly piece(배쪽 세포 덩어리)가 됐어요. 정상 발생에는 gray crescent가 필요하다는 뜻이에요."],
+[46,"Spemann and Mangold transplanted the dorsal lip of the blastopore into another gastrula. The result was",["the host embryo died","a second gastrulation and a secondary embryo","no change","only extra skin","a tumor"],1,"dorsal lip이 organizer 역할을 해서 주변 조직이 notochord, neural tube 등을 만들도록 유도했어요."],
+[46,"The organizer is thought to function by",["activating BMP-4 on the dorsal side","inactivating BMP-4 on the dorsal side","producing antibodies","forming the AER","secreting insulin"],1,"BMP-4는 배쪽(ventral) 운명을 유도해요. organizer가 등쪽에서 BMP-4를 막아서 등쪽 구조가 생겨요."],
+[46,"Molecular cues that tell a cell where it is with respect to the body axes are called",["cytoplasmic determinants","positional information","antigens","epitopes","pheromones"],1,"positional information은 pattern formation(공간적 조직 형성)을 조절해요."],
+[46,"In the vertebrate limb bud, the zone of polarizing activity (ZPA) is located at the ____ and specifies the ____ axis.",["anterior; proximal–distal","posterior; anterior–posterior","distal tip; dorsal–ventral","posterior; proximal–distal","ventral; anterior–posterior"],1,"ZPA는 limb bud 뒤쪽(posterior)에서 전후 축을 정해요. AER(apical ectodermal ridge)은 근위-원위(proximal-distal) 축 성장을 맡아요."],
+[46,"Transplanting a donor ZPA to the anterior side of a host limb bud results in",["no digits","a mirror-image duplication of digits","a shorter limb","loss of the AER","a normal wing"],1,"앞쪽에도 ZPA가 생기면 손가락이 거울상으로 중복돼요(4-3-2-2-3-4)."],
+[46,"Kartagener's syndrome, which includes situs inversus, results from",["defective monocilia receptors only","immotile cilia","excess BMP-4","a missing notochord","too much yolk"],1,"섬모가 안 움직이면 정자 운동 불가, 부비동·기관지 감염, situs inversus(좌우 역위)가 함께 나타나요."],
+[46,"Monocilia (nonmotile primary cilia)",["propel fluid in airways","act as antennae receiving signals from multiple signaling proteins","are found only on sperm","form the fertilization envelope","are many per cell"],1,"monocilia는 세포 하나에 하나씩 있는 움직이지 않는 섬모로, 안테나처럼 신호를 받아요. 고장 나면 신호전달이 망가져요."],
+
+[47,"Which statement about innate immunity is correct?",["It is found only in vertebrates","It is active immediately upon infection","It develops slowly and has memory","It relies on antibodies","It is highly specific for small differences in molecules"],1,"선천 면역은 모든 동물에 있고, 감염되자마자 작동하고, 비특이적이에요. 후천 면역은 척추동물에만 있고 느리게 생기며 특이성과 기억이 있어요."],
+[47,"Which is a CHEMICAL defense of innate immunity?",["Skin","Lysozyme","Cytotoxic T cells","Antibodies","Memory B cells"],1,"화학적 방어: antimicrobial peptide, lysozyme, interferon, complement system(약 30개 단백질)."],
+[47,"Which cells are phagocytic white blood cells of innate immunity?",["Neutrophils, macrophages, and dendritic cells","Plasma cells","Helper T cells","Red blood cells","Memory cells"],0,"식세포: neutrophil, macrophage, dendritic cell."],
+[47,"Correct order of phagocytosis:",["Lysosome fuses → pseudopodia → vacuole → destruction","Pseudopodia surround pathogen → endocytosis → vacuole forms → vacuole fuses with lysosome → pathogen destroyed","Vacuole forms → pseudopodia → endocytosis → debris released","Antibody binds → MHC → perforin","Debris released → vacuole forms → endocytosis"],1,"위족이 감쌈 → 세포내 섭취 → 액포 형성 → 리소좀과 융합 → 파괴 → 잔해 방출."],
+[47,"Toll-like receptors (TLRs) function in",["recognizing molecules common to groups of pathogens in innate immunity","producing antibodies","presenting antigen on MHC","secreting histamine","forming the membrane attack complex"],0,"TLR은 여러 병원체가 공통으로 가진 분자(예: LPS, flagellin)를 알아보는 선천 면역 수용체예요."],
+[47,"In the inflammatory response, histamine released by mast cells causes",["capillaries to constrict","capillaries to dilate and become more permeable","antibody production","T cell maturation","fever only"],1,"mast cell이 histamine과 cytokine을 분비 → 모세혈관 확장 → 항균 펩타이드 유입 → neutrophil 모집."],
+[47,"Natural killer (NK) cells attack",["all body cells","cells that no longer express class I MHC, such as cancerous or infected cells","only bacteria","plasma cells","red blood cells only"],1,"정상 세포는 class I MHC를 표면에 내놓아요. 암세포나 감염 세포는 이걸 잃어서 NK 세포의 표적이 돼요."],
+[47,"Streptococcus pneumoniae and Mycobacterium tuberculosis avoid innate immunity by",["antigenic variation","an outer capsule that interferes with recognition and phagocytosis","latency","reverse transcription","producing histamine"],1,"바깥 capsule이 인식과 식세포작용을 방해해요. 결핵은 매년 100만 명 넘게 죽게 해요."],
+[47,"T cells mature in the ____, and B cells mature in the ____.",["bone marrow; thymus","thymus; bone marrow","spleen; liver","lymph nodes; thymus","liver; spleen"],1,"T세포는 Thymus(가슴샘), B세포는 Bone marrow(골수)에서 성숙해요."],
+[47,"The small accessible portion of an antigen that binds to an antigen receptor is the",["epitope","MHC","capsid","constant region","complement"],0,"epitope = antigenic determinant(항원 결정기)."],
+[47,"A T cell receptor (TCR)",["binds free antigens in the blood","consists of two different polypeptide chains and binds antigen fragments presented on MHC molecules","is secreted as an antibody","has four identical chains","is found on B cells"],1,"TCR은 두 사슬(각각 V 영역과 C 영역)로 되어 있고, MHC 위에 올려진 항원 조각만 인식해요."],
+[47,"Class I MHC molecules are found on ____ and are recognized by ____.",["dendritic cells only; helper T cells","almost all nucleated cells; cytotoxic T cells","red blood cells; B cells","macrophages only; NK cells","all cells including RBCs; helper T cells"],1,"Class I은 거의 모든 유핵세포에 있고 cytotoxic T cell(CD8)이 인식해요. Class II는 dendritic cell, macrophage, B cell에 있고 helper T cell(CD4)이 인식해요."],
+[47,"Class II MHC molecules are located mainly on",["all nucleated cells","dendritic cells, macrophages, and B cells","neurons","red blood cells","epithelial cells only"],1,"Class II MHC를 가진 세포 = 항원제시세포(APC) → helper T cell이 인식해요."],
+[47,"Which is NOT one of the four major characteristics of the adaptive immune system?",["Immense diversity of lymphocytes and receptors","Self-tolerance","Proliferation of B and T cells after activation","Immunological memory","Immediate response upon first exposure"],4,"후천 면역의 4가지 특징: 다양성, 자기관용, 활성화 후 증식, 기억. 즉시 반응하는 건 선천 면역이에요."],
+[47,"Lymphocytes with receptors specific for the body's own molecules are",["amplified","destroyed by apoptosis or rendered nonfunctional","converted to plasma cells","released into the blood","made into memory cells"],1,"골수나 가슴샘에서 성숙할 때 자기 반응성을 검사받아요. 자기를 공격하는 세포는 apoptosis로 죽거나 기능을 잃어요(self-tolerance)."],
+[47,"In the humoral immune response,",["cytotoxic T cells kill infected cells","antibodies neutralize or eliminate toxins and pathogens in blood and lymph","NK cells release perforin","phagocytes act alone","only innate cells participate"],1,"humoral = 항체가 체액(혈액, 림프)에서 작용 / cell-mediated = cytotoxic T가 감염된 세포를 직접 죽임 / helper T는 둘 다 도와요."],
+[47,"The effector cells of humoral immunity that secrete antibodies are",["helper T cells","plasma cells","cytotoxic T cells","macrophages","NK cells"],1,"B세포가 clonal selection을 거쳐 항체를 분비하는 plasma cell이 돼요."],
+[47,"Which cell type aids BOTH the humoral and cell-mediated responses?",["Cytotoxic T cell","Helper T cell","Plasma cell","Mast cell","Neutrophil"],1,"helper T는 cytokine으로 B세포와 cytotoxic T세포를 모두 활성화해요."],
+[47,"Antibodies binding to viral surface proteins and preventing infection of a host cell is called",["opsonization","neutralization","complement activation","agglutination of RBCs","apoptosis"],1,"neutralization = 바이러스나 독소에 붙어서 세포로 못 들어가게 막는 것. 항체는 병원체를 직접 죽이지 않고 표시만 해요."],
+[47,"In opsonization, antibodies",["form pores directly","bind to antigens on bacteria, promoting phagocytosis","kill cells with perforin","block MHC","activate NK cells only"],1,"opsonization = 항체가 붙어서 식세포가 잡아먹기 쉽게 만드는 것."],
+[47,"Antigen–antibody complexes can trigger a cascade of complement proteins that ultimately",["form a membrane attack complex that lyses the foreign cell","produce histamine","make memory cells","reverse transcribe RNA","present antigen"],0,"complement가 연쇄적으로 활성화돼서 MAC(membrane attack complex)이 구멍을 뚫고 세포를 터뜨려요."],
+[47,"Cytotoxic T cells kill infected cells by releasing",["histamine","antibodies","perforin and granzymes","lysozyme","interferon only"],2,"perforin이 구멍을 뚫고, granzyme이 들어가서 apoptosis를 일으켜요. class I MHC + 항원 조각을 인식해요."],
+[47,"The basis of immunization is",["the primary immune response","the stronger, faster secondary immune response provided by memory cells","innate immunity only","passive transfer of NK cells","inflammation"],1,"2차 면역 반응이 더 빠르고 강해서 이걸 이용해요. 백신은 비활성 독소, 죽거나 약화된 병원체, 또는 유전자로 만들어요."],
+[47,"A baby receiving antibodies through breast milk is an example of",["active immunity","passive immunity","autoimmunity","innate immunity","latency"],1,"passive = 항체를 받기만 함, 기억 세포 없음 / active = 자기 몸이 반응해서 기억 세포가 생김(감염이나 백신)."],
+[47,"To minimize transplant rejection, surgeons use donor tissue with",["the same blood volume","MHC molecules as similar as possible to those of the recipient","more antibodies","no cells","IgE"],1,"MHC가 최대한 비슷한 공여자를 고르고, 받는 사람은 면역억제제를 먹어요."],
+[47,"Hay fever occurs when plasma cells secrete ____ specific for pollen, which on re-exposure triggers mast cells to release histamine.",["IgG","IgM","IgE","IgA","IgD"],2,"알레르기 = IgE + mast cell → histamine 분비."],
+[47,"Which is an autoimmune disease?",["AIDS","Hay fever","Multiple sclerosis","Tuberculosis","Ebola"],2,"자가면역질환: lupus(SLE), 류마티스 관절염, 제1형 당뇨, 다발성 경화증(MS)."],
+[47,"Trypanosoma brucei, which causes African sleeping sickness, evades immunity by",["latency","antigenic variation — changing its epitope expression","infecting helper T cells","forming a capsule","integrating as a provirus"],1,"antigenic variation: 항체가 생길 때마다 표면 epitope를 바꿔서 variant 1→2→3으로 파도처럼 늘어나요."],
+[47,"Herpes simplex virus can remain in a host without causing symptoms, a state called",["antigenic variation","latency","lysis","opsonization","anergy"],1,"latency = 비활성 상태로 숨어 있는 것. 헤르페스 바이러스의 공통된 특징이에요."],
+[47,"HIV weakens the immune system mainly by infecting",["red blood cells","helper T cells","plasma cells only","neutrophils","platelets"],1,"HIV는 helper T cell(CD4)을 감염시켜서 humoral과 cell-mediated 면역이 둘 다 무너져요 → AIDS."],
+[47,"Which vaccine pairing is correct according to the lecture?",["HPV vaccine (2006) — cervical cancer; Hepatitis B vaccine (1986) — liver cancer","HPV vaccine (1986) — liver cancer","Hepatitis B vaccine (2006) — cervical cancer","HIV vaccine (2006) — AIDS","Ebola vaccine (1986) — liver cancer"],0,"HPV 백신은 2006년(자궁경부암), B형 간염 백신은 1986년(간암). 사람 암의 15–20%가 바이러스와 관련돼요."],
+[47,"Which statement about the immune system and lifestyle is correct?",["Moderate exercise impairs immunity","Psychological stress can disrupt immune regulation via hormonal, nervous, and immune interactions","Rest has no effect on immunity","Stress always strengthens immunity","Exercise causes autoimmunity"],1,"적당한 운동은 면역을 좋게 하고, 심리적 스트레스는 면역 조절을 방해하고, 충분한 휴식이 중요해요."]
+];
+
+/* Fill-in-the-blank from slide text: [chapter, sentence with ___, [accepted answers], 해설] */
+const F=[
+[26,"A virus is an infectious particle consisting of genes packaged in a protein ___.",["coat"],"protein coat = capsid"],
+[26,"Viruses exist in a shady area between life-forms and chemicals, leading a kind of “___ life”.",["borrowed"],"borrowed life(빌린 삶)"],
+[26,"A ___ is the protein shell that encloses the viral genome.",["capsid"],"capsid"],
+[26,"Capsids are built from protein subunits called ___.",["capsomeres","capsomere"],"capsomere"],
+[26,"Viral ___, which are derived from the host cell’s membrane, contain a combination of viral and host cell molecules.",["envelopes","envelope"],"envelope"],
+[26,"Viruses are obligate ___ parasites, which means they can reproduce only within a host cell.",["intracellular"],"obligate intracellular parasite"],
+[26,"Each virus has a host ___, a limited number of host cells that it can infect.",["range"],"host range"],
+[26,"Viral nucleic acid molecules and capsomeres spontaneously ___ into new viruses.",["self-assemble","self assemble","selfassemble"],"self-assemble"],
+[26,"Phages have two reproductive mechanisms: the lytic cycle and the ___ cycle.",["lysogenic"],"lysogenic(용원성)"],
+[26,"A phage that reproduces only by the lytic cycle is called a ___ phage.",["virulent"],"virulent phage(독성 파지)"],
+[26,"Phages that use both the lytic and lysogenic cycles are called ___ phages.",["temperate"],"temperate phage(온건성 파지)"],
+[26,"In the lysogenic cycle, phage DNA integrated into the bacterial chromosome is called a ___.",["prophage"],"prophage"],
+[26,"CRISPR stands for clustered regularly interspaced short ___ repeats.",["palindromic"],"palindromic"],
+[26,"Each “___” sequence between the repeats corresponds to DNA from a phage that had infected the cell.",["spacer"],"spacer"],
+[26,"Retroviruses use the enzyme ___ to copy their RNA genome into DNA.",["reverse transcriptase"],"reverse transcriptase"],
+[26,"The viral DNA integrated into an animal host chromosome is called a ___.",["provirus"],"provirus"],
+[26,"Viral infections cannot be treated by ___.",["antibiotics","antibiotic"],"antibiotics"],
+[26,"Flu epidemics are caused by type ___ influenza viruses.",["a"],"type A"],
+[26,"The influenza surface proteins are hemagglutinin (H) and ___ (N).",["neuraminidase"],"neuraminidase"],
+[26,"Most plant viruses have an ___ genome.",["rna"],"RNA"],
+[26,"___ transmission: the plant inherits the virus from a parent.",["vertical"],"vertical(수직 전파)"],
+[26,"Prions are slow-acting, virtually indestructible infectious ___ that cause brain diseases in mammals.",["proteins","protein"],"proteins"],
+[26,"Normal cellular PrP has α-helices; the disease-causing prion PrP has ___.",["β-sheets","beta sheets","b-sheets","beta-pleated sheets","β-pleated sheets","beta sheet"],"β-sheets"],
+
+[41,"In ___ signaling, secreted molecules act on the secreting cell itself.",["autocrine"],"autocrine"],
+[41,"In ___ signaling, secreted molecules diffuse to nearby target cells.",["paracrine"],"paracrine"],
+[41,"Members of some animal species communicate with ___, chemicals that are released into the environment.",["pheromones","pheromone"],"pheromones"],
+[41,"Endocrine cells are often grouped in ___ organs called endocrine glands.",["ductless"],"ductless"],
+[41,"In contrast, ___ glands, such as salivary glands, have ducts.",["exocrine"],"exocrine"],
+[41,"The hormone epinephrine has multiple effects that form the basis of the “___” response.",["fight-or-flight","fight or flight"],"fight-or-flight"],
+[41,"A ___ feedback loop inhibits a response by reducing the initial stimulus.",["negative"],"negative"],
+[41,"___ feedback reinforces a stimulus to produce an even greater response.",["positive"],"positive"],
+[41,"The posterior pituitary releases ADH, which targets the kidney tubules, and ___, which targets mammary glands and uterine muscles.",["oxytocin"],"oxytocin"],
+[41,"Hypothalamic releasing hormones reach the anterior pituitary through ___ vessels.",["portal"],"portal vessels"],
+[41,"TRH causes the anterior pituitary to secrete TSH, also known as ___.",["thyrotropin"],"thyrotropin"],
+[41,"Thyroid hormone is the only ___-containing molecule synthesized in the body.",["iodine"],"iodine"],
+[41,"The liver responds to GH by releasing insulin-like growth factors, abbreviated ___.",["igfs","igf"],"IGFs"],
+[41,"An excess of GH can cause gigantism, while a lack of GH can cause ___.",["dwarfism"],"dwarfism"],
+[41,"Parathyroid hormone and vitamin ___ control blood calcium.",["d"],"vitamin D"],
+[41,"The gonads produce most of the sex hormones: androgens, estrogens, and ___.",["progesterone"],"progesterone"],
+[41,"DES is an endocrine ___, a molecule that interrupts the normal function of a hormone pathway.",["disruptor","disrupter"],"endocrine disruptor"],
+[41,"The pineal gland, located in the brain, secretes ___.",["melatonin"],"melatonin"],
+
+[46,"Fertilization is the formation of a ___ zygote from a haploid egg and sperm.",["diploid"],"diploid"],
+[46,"The cortical reaction produces the slow block to ___.",["polyspermy"],"polyspermy(다정자 수정)"],
+[46,"The sharp rise in ___ in the egg’s cytosol increases rates of cellular respiration and protein synthesis.",["ca2+","ca","calcium","ca2"],"Ca²⁺"],
+[46,"In mammals, the sperm must reach the zona ___, the extracellular matrix of the egg.",["pellucida"],"zona pellucida"],
+[46,"Fertilization is followed by ___, a period of rapid cell division without growth.",["cleavage"],"cleavage(난할)"],
+[46,"The animal pole has less yolk; the ___ pole has more yolk.",["vegetal"],"vegetal(식물극)"],
+[46,"Cortical rotation exposes a gray ___ opposite to the point of sperm entry.",["crescent"],"gray crescent(회색신월환)"],
+[46,"Gastrulation rearranges the cells of a blastula into a three-layered embryo, called a ___.",["gastrula"],"gastrula"],
+[46,"The three embryonic germ layers are ectoderm, endoderm, and ___.",["mesoderm"],"mesoderm"],
+[46,"Frog cells continue to move from the embryo surface into the embryo by ___.",["involution"],"involution"],
+[46,"In chicks, the thickened midline is called the primitive ___.",["streak"],"primitive streak"],
+[46,"A ___ is the human equivalent of the blastula.",["blastocyst"],"blastocyst"],
+[46,"The ___ is the outer epithelial layer of the blastocyst and initiates implantation.",["trophoblast"],"trophoblast"],
+[46,"The ___ functions in gas exchange.",["chorion"],"chorion"],
+[46,"The ___ disposes of waste products and contributes to gas exchange.",["allantois"],"allantois"],
+[46,"Neurulation begins as cells from the dorsal mesoderm form the ___.",["notochord"],"notochord(척삭)"],
+[46,"___ is when cells or tissues cause a developmental change in nearby cells.",["induction"],"induction(유도)"],
+[46,"The neural plate curves inward, forming the neural ___.",["tube"],"neural tube → CNS"],
+[46,"Neural ___ cells migrate in the body, forming nerves, parts of teeth, and skull bones.",["crest"],"neural crest"],
+[46,"Convergent ___ is a movement in which cells of a tissue become narrower and longer.",["extension"],"convergent extension"],
+[46,"Programmed cell death is also called ___.",["apoptosis"],"apoptosis"],
+[46,"___ is the process by which a cell becomes committed to a particular fate.",["determination"],"determination"],
+[46,"In C. elegans, RNA-protein complexes called ___ granules specify germ cell fate.",["p"],"P granules"],
+[46,"In many species, only the zygote is ___, able to develop into all cell types.",["totipotent"],"totipotent(전능성)"],
+[46,"The dorsal lip of the blastopore functions as an ___ of the embryo body plan.",["organizer"],"organizer"],
+[46,"The molecular cues that control pattern formation are called ___ information.",["positional"],"positional information"],
+[46,"AER stands for apical ___ ridge.",["ectodermal"],"apical ectodermal ridge"],
+[46,"ZPA stands for zone of ___ activity.",["polarizing"],"zone of polarizing activity"],
+[46,"Situs ___ is a reversal of normal left-right asymmetry.",["inversus"],"situs inversus"],
+
+[47,"All animals have ___ immunity, a defense active immediately upon infection.",["innate"],"innate"],
+[47,"Adaptive immunity is also called ___ immunity.",["acquired"],"acquired"],
+[47,"White blood cells (leukocytes) engulf pathogens in the body by ___.",["phagocytosis"],"phagocytosis"],
+[47,"The complement system consists of about ___ proteins.",["30"],"~30"],
+[47,"Cancerous or infected cells no longer express class I MHC; natural ___ cells attack them.",["killer"],"NK = natural killer"],
+[47,"T cells mature in the ___.",["thymus"],"thymus"],
+[47,"B cells mature in the bone ___.",["marrow"],"bone marrow"],
+[47,"The small part of an antigen bound by an antigen receptor is the ___, or antigenic determinant.",["epitope"],"epitope"],
+[47,"TCRs bind antigen fragments presented on ___ molecules.",["mhc"],"MHC"],
+[47,"Class I MHC molecules are recognized by ___ T cells.",["cytotoxic"],"cytotoxic T"],
+[47,"Class II MHC molecules are recognized by ___ T cells.",["helper"],"helper T"],
+[47,"Self-___: lack of reactivity against an animal’s own molecules and cells.",["tolerance"],"self-tolerance"],
+[47,"In the ___ immune response, antibodies neutralize toxins and pathogens in blood and lymph.",["humoral"],"humoral"],
+[47,"In the cell-___ immune response, specialized T cells destroy affected host cells.",["mediated"],"cell-mediated"],
+[47,"Clonal selection of B cells generates antibody-secreting ___ cells.",["plasma"],"plasma cells"],
+[47,"In ___, antibodies bind to viral surface proteins preventing infection of a host cell.",["neutralization"],"neutralization"],
+[47,"In ___, antibodies bind to antigens on bacteria, promoting phagocytosis.",["opsonization"],"opsonization"],
+[47,"A membrane ___ complex forms a pore in the membrane of the foreign cell.",["attack"],"membrane attack complex"],
+[47,"Cytotoxic T cells release perforin and ___.",["granzymes","granzyme"],"granzymes"],
+[47,"Hay fever occurs when plasma cells secrete ___ antibodies specific for pollen.",["ige"],"IgE"],
+[47,"In ___ diseases, the immune system loses tolerance for self.",["autoimmune"],"autoimmune"],
+[47,"Trypanosomes change epitope expression, a strategy called antigenic ___.",["variation"],"antigenic variation"],
+[47,"Some viruses may remain in a host in an inactive state called ___.",["latency"],"latency"],
+[47,"In 2006, a vaccine was released against human ___ (HPV).",["papillomavirus"],"papillomavirus"]
+];
+
+/* 기출 포인트 추가 문제 (MHC, feedback, 호르몬 신호, T/B cell, 항체 구조, jelly coat, 바이러스, lytic/lysogenic, epidemic/pandemic) */
+const M2=[
+[26,"Which statement best distinguishes an epidemic from a pandemic?",["An epidemic affects only animals; a pandemic affects humans","An epidemic is a widespread outbreak in a region or population; a pandemic is an epidemic that spreads globally across many countries or continents","They mean exactly the same thing","A pandemic is always less deadly than an epidemic","An epidemic is caused by bacteria; a pandemic is caused by viruses"],1,"epidemic(유행병) = 특정 지역이나 집단에서 크게 번진 발병 / pandemic(범유행) = 전 세계로 퍼진 epidemic / endemic(풍토병) = 특정 집단에 늘 있는 병."],
+[26,"The 2014 Ebola outbreak in West Africa (over 11,000 deaths by 2016) is described in the lecture as an",["endemic","epidemic","pandemic","latency","zoonosis only"],1,"슬라이드 표현 그대로: 'In 2014, a widespread outbreak (epidemic)'."],
+[26,"COVID-19 (SARS-CoV-2), with about 771 million cases worldwide by 2023, is an example of a",["pandemic","endemic disease limited to one region","prion disease","plant virus outbreak","bacterial epidemic"],0,"전 세계로 퍼졌으니까 pandemic. 1918년 스페인 독감(H1N1)도 pandemic이에요."],
+[26,"A disease that is constantly present at a baseline level in a population, such as H1N2 in humans, pigs, and birds, is described as",["epidemic","pandemic","endemic","emerging","latent"],2,"endemic(풍토병) = 그 집단에 계속 있는 병. 슬라이드에 'H1N2, endemic in humans, pigs and birds'라고 나와요."],
+[26,"Which event occurs in the lysogenic cycle but NOT in the lytic cycle?",["Attachment of the phage to the host","Injection of phage DNA","Integration of phage DNA into the bacterial chromosome, which is then copied with each cell division","Lysis of the host cell","Assembly of new phage particles"],2,"lysogenic의 핵심: integration(prophage) → 세포분열 때 같이 복제 → 감염된 세균이 많아짐. 용균은 일어나지 않아요."],
+[26,"Which event is characteristic of the lytic cycle?",["The prophage is copied with the bacterial chromosome","The host DNA is degraded and the cell lyses, releasing many new phages","The phage DNA stays dormant for many generations","The phage becomes a provirus","Reverse transcription of the phage genome"],1,"lytic: host DNA 분해 → phage 성분 합성 → 조립 → 세포가 터지면서(lysis) 새 phage 방출."],
+[26,"A bacterium infected by a phage divides many times, and all daughter cells carry the phage DNA without producing phages. This phage is in the",["lytic cycle","lysogenic cycle","acrosomal reaction","cortical reaction","retroviral cycle"],1,"분열하면서 prophage가 같이 복제되는 건 lysogenic cycle이에요."],
+[26,"Viruses are classified by host range into",["DNA, RNA, and protein viruses","animal viruses, plant viruses, and bacteriophages","lytic, lysogenic, and latent viruses","enveloped and naked viruses only","prions and viroids"],1,"host range에 따른 분류: animal virus, plant virus, bacteriophage(phage)."],
+[26,"In a bacteriophage, which structure attaches the phage to the host and injects the phage DNA?",["Capsid head","Protein tail piece (tail fibers)","Envelope","Glycoprotein spikes","Reverse transcriptase"],1,"head(capsid)에는 DNA가 들어 있고, tail piece가 숙주에 붙어서 DNA를 주입해요."],
+[26,"Viral glycoproteins on an animal virus envelope function to",["synthesize viral RNA","bind to specific receptor molecules on the surface of a host cell","degrade host DNA","form the capsid","make ATP"],1,"envelope의 glycoprotein이 숙주 세포 표면의 특정 수용체에 붙어요. 이게 host range를 정해요."],
+[26,"SARS, MERS, and COVID-19 are all caused by",["prions","bacteria","coronaviruses (RNA viruses)","retroviruses","DNA phages"],2,"SARS-CoV, MERS-CoV, SARS-CoV-2 모두 coronavirus(RNA 바이러스)예요."],
+[26,"Which is a source of emerging viruses mentioned in the lecture?",["Mutation of existing viruses into new ones that spread more easily","Spread of a viral disease from a small, isolated human population","Spread of existing viruses from other animals","All of the above","None of the above"],3,"emerging virus가 나오는 경로 3가지를 다 기억하세요. 그중 동물에서 넘어오는 경우가 75%예요."],
+[26,"Which of the following is the SMALLEST?",["Bacteriophage MS2 (24 nm)","Poliovirus (30 nm)","Bacterial ribosome (25 nm)","Bacteriophage T4","E. coli"],0,"MS2 24 nm < ribosome 25 nm < poliovirus 30 nm < T4 < smallpox < E. coli."],
+[26,"An enveloped animal virus typically acquires its envelope by",["synthesizing lipids from its own genes","budding through the host cell's plasma membrane","stealing the bacterial cell wall","assembling capsomeres","fusing with lysosomes"],1,"capsid가 세포를 빠져나갈 때 숙주 세포막을 감싸면서(budding) envelope가 생겨요."],
+
+[41,"Endocrine signaling is defined as",["signals passing across a synapse","secreted hormones traveling via the bloodstream to target cells throughout the body","molecules acting only on the secreting cell","molecules released into the environment","signals acting only on adjacent cells"],1,"endocrine = 혈관을 타고 몸 전체의 표적세포로 가요."],
+[41,"In synaptic signaling,",["neurons secrete neurotransmitters that diffuse across a synapse to target cells","hormones travel in the blood","molecules act on the secreting cell","pheromones are released into the air","the thyroid releases T4"],0,"synaptic = 뉴런 → neurotransmitter → synapse → 표적세포."],
+[41,"Which hormone is released by the ANTERIOR pituitary?",["ADH","Oxytocin","TSH","TRH","Melatonin"],2,"전엽: FSH, LH, TSH, ACTH, Prolactin, MSH, GH / 후엽: ADH, oxytocin / TRH는 시상하부에서 나와요."],
+[41,"Which hormone stimulates the adrenal cortex?",["TSH","ACTH","FSH","MSH","ADH"],1,"ACTH(adrenocorticotropic hormone)가 부신 피질에서 cortisol을 분비하게 해요."],
+[41,"FSH and LH target the",["thyroid","adrenal cortex","testes or ovaries","mammary glands","melanocytes"],2,"FSH, LH(gonadotropins) → 정소와 난소."],
+[41,"Prolactin and MSH target, respectively,",["mammary glands and melanocytes","thyroid and kidney","liver and bone","testes and ovaries","adrenal cortex and thyroid"],0,"Prolactin → 유선(젖 생산), MSH → melanocyte(멜라닌세포). 둘 다 nontropic이에요."],
+[41,"Glucagon is secreted by ____ of the pancreas and ____ blood glucose.",["beta cells; lowers","alpha cells; raises","alpha cells; lowers","beta cells; raises","delta cells; raises"],1,"α세포 → glucagon → 혈당 올림 / β세포 → insulin → 혈당 내림. 서로 반대로 작용해요(antagonistic)."],
+[41,"Which hormone is an AMINE (derived from a single amino acid)?",["Insulin","Cortisol","Epinephrine","Testosterone","Oxytocin"],2,"amine: epinephrine, norepinephrine, thyroxine, melatonin. polypeptide: insulin, oxytocin. steroid: cortisol, testosterone."],
+[41,"If blood levels of thyroid hormone become HIGH, what happens to TRH and TSH secretion?",["Both increase","Both decrease due to negative feedback","TRH increases, TSH decreases","No change","TSH increases, TRH decreases"],1,"T3/T4가 높으면 시상하부(TRH)와 전엽(TSH)을 억제해요. 이게 negative feedback이에요."],
+[41,"A patient has a thyroid tumor that oversecretes T4 independently of TSH. The patient's TSH level is most likely",["high","low","normal","zero T4","unaffected by feedback"],1,"T4가 많으면 negative feedback으로 TSH가 떨어져요. 응용 문제로 자주 나와요."],
+[41,"A person with iodine deficiency develops a goiter. Their TSH level is",["low, because thyroid hormone is high","high, because low thyroid hormone fails to inhibit TSH release","zero","normal","replaced by ACTH"],1,"iodine이 부족하면 T3/T4가 낮아서 억제가 안 돼요 → TSH가 계속 높음 → 갑상샘이 커짐(goiter)."],
+[41,"Which of the following is NOT an example of negative feedback?",["Thyroid hormone inhibiting TSH release","Insulin lowering high blood glucose","Glucagon raising low blood glucose","Oxytocin release increasing during childbirth contractions","PTH secretion decreasing as blood Ca²⁺ rises"],3,"분만 때 oxytocin은 positive feedback이에요. 나머지는 모두 negative feedback이에요."],
+[41,"Calcitonin, secreted by the thyroid gland, acts to",["raise blood calcium","lower blood calcium","raise blood glucose","stimulate the adrenal cortex","stimulate milk production"],1,"calcitonin은 혈중 Ca²⁺를 낮추고, PTH는 혈중 Ca²⁺를 올려요(서로 반대)."],
+[41,"A tropic hormone is one that",["acts directly on non-endocrine tissues","regulates the function of other endocrine glands","is always a steroid","is released by exocrine glands","acts only on the secreting cell"],1,"tropic hormone = 다른 내분비샘을 조절하는 호르몬. 예: TSH(갑상샘), ACTH(부신 피질), FSH, LH(생식소)."],
+[41,"Which pairing of gland and hormone is INCORRECT?",["Pineal gland — melatonin","Pancreas — insulin","Posterior pituitary — growth hormone","Parathyroid — PTH","Adrenal medulla — epinephrine"],2,"GH는 전엽(anterior pituitary)에서 나와요. 후엽은 ADH와 oxytocin만 분비해요."],
+
+[46,"In a sea urchin, a sperm first encounters which outer layer of the egg?",["Zona pellucida","Jelly coat","Plasma membrane","Fertilization envelope","Cortical granules"],1,"성게 난자 바깥부터: jelly coat → vitelline layer → plasma membrane. 포유류는 zona pellucida예요."],
+[46,"During the acrosomal reaction in sea urchins, hydrolytic enzymes from the acrosome digest the",["vitelline layer only","jelly coat","nucleus","cortical granules","yolk"],1,"acrosome의 가수분해효소가 jelly coat를 녹이고, acrosomal process가 vitelline layer의 sperm-binding receptor에 붙어요."],
+[46,"The sperm-binding receptors that recognize the acrosomal process are located on the",["jelly coat","vitelline layer","yolk","blastocoel","zona pellucida of sea urchins"],1,"vitelline layer에 sperm-binding receptor가 있어서 같은 종의 정자만 결합해요."],
+[46,"The FAST block to polyspermy in sea urchins is caused by",["formation of the fertilization envelope","depolarization of the egg plasma membrane due to Na⁺ influx","release of Ca²⁺ from the ER","degradation of the jelly coat","cortical rotation"],1,"fast block = 막 탈분극(Na⁺ 유입, 몇 초) / slow block = cortical reaction → fertilization envelope(Ca²⁺)."],
+
+[47,"MHC stands for",["Major histocompatibility complex","Membrane hormone carrier","Macrophage helper cell","Memory host complex","Mast histamine cell"],0,"MHC = Major Histocompatibility Complex(주조직적합성 복합체). 약자 문제로 나왔대요."],
+[47,"An antibody (immunoglobulin) molecule consists of",["one heavy chain only","two identical heavy chains and two identical light chains held together by disulfide bonds","two different chains, α and β","four identical light chains","a single polypeptide with no disulfide bonds"],1,"Y자 모양: heavy chain 2개 + light chain 2개를 disulfide bond(이황화 결합)가 묶어서 안정화해요."],
+[47,"What is the role of disulfide bonds (bridges) in an antibody?",["They form the antigen-binding site","They hold the heavy and light chains together and stabilize the Y-shaped structure","They bind complement","They determine antibody class","They cut antigens"],1,"disulfide bond(–S–S–)가 사슬끼리 연결해서 구조를 안정화해요."],
+[47,"The antigen-binding sites of an antibody are formed by",["the constant regions of the heavy chains only","the variable (V) regions at the tips of the heavy and light chains","disulfide bonds","the hinge region","the complement proteins"],1,"variable region은 항체마다 아미노산 서열이 달라서 특정 epitope에 붙어요. 항체 하나에 결합 부위가 2개 있어요."],
+[47,"The constant (C) regions of an antibody",["vary greatly between antibodies and bind antigen","are similar among antibodies of the same class and determine how the antibody mediates disposal of antigen (its class/effector function)","are not part of the antibody","are found only in T cell receptors","form disulfide bonds with antigens"],1,"C region이 클래스(IgG, IgM, IgA, IgE, IgD)와 작용 방식을 정해요. V region은 항원과 결합해요."],
+[47,"How does a B cell receptor differ from a T cell receptor?",["BCR has 2 heavy + 2 light chains and binds intact antigens; TCR has 2 chains (α, β) and binds antigen fragments displayed on MHC","BCR binds only MHC-presented fragments","TCR is secreted as antibody","TCR has 4 chains; BCR has 2","They are identical"],0,"BCR: Y자, 4개 사슬, 결합 부위 2개, 온전한 항원에 결합 / TCR: α·β 2개 사슬, 결합 부위 1개, MHC 위의 항원 조각에만 결합."],
+[47,"Both B cell and T cell antigen receptors contain",["only constant regions","variable (V) regions that bind antigen and constant (C) regions","complement proteins","MHC molecules","histamine"],1,"BCR과 TCR 둘 다 V region(항원 결합)과 C region을 가져요."],
+[47,"Which cells interact with class II MHC–antigen complexes using the CD4 accessory protein?",["Cytotoxic T cells","Helper T cells","NK cells","Plasma cells","Neutrophils"],1,"CD4 helper T ↔ Class II / CD8 cytotoxic T ↔ Class I."],
+[47,"The enormous diversity of B and T cell antigen receptors is generated by",["mutations caused by viruses","random rearrangement (recombination) of gene segments in lymphocyte DNA","different genomes in each cell","the complement system","MHC molecules"],1,"성숙할 때 V, J 등 유전자 조각이 무작위로 재조합돼서 수없이 다양한 수용체가 만들어져요."],
+[47,"Which statement about T cells and B cells is correct?",["Both mature in the thymus","T cells produce antibodies","B cells differentiate into plasma cells that secrete antibodies; cytotoxic T cells kill infected cells","B cells recognize antigen only on MHC","T cells are part of innate immunity"],2,"B → plasma cell → 항체(humoral) / T: helper(cytokine 분비), cytotoxic(감염 세포 제거, cell-mediated)."],
+[47,"Antibodies are produced by",["helper T cells","cytotoxic T cells","plasma cells (derived from B cells)","macrophages","NK cells"],2,"항체는 B세포에서 분화한 plasma cell이 분비해요."],
+[47,"Memory cells are important because they",["kill pathogens directly with perforin","enable a faster and stronger secondary immune response upon re-exposure","produce histamine","present antigens on class I MHC only","cause autoimmunity"],1,"memory cell 덕분에 2차 반응이 빠르고 강해요. 백신이 이 원리를 이용해요."]
+];
+M.push(...M2);
+const F2=[
+[26,"In 2014, a widespread outbreak of Ebola, called an ___, occurred.",["epidemic"],"epidemic"],
+[26,"An epidemic that spreads globally (e.g., COVID-19) is called a ___.",["pandemic"],"pandemic"],
+[26,"In the lytic cycle, the cell ___, releasing phages.",["lyses","lysis","lyse"],"lyses"],
+[26,"In the lysogenic cycle, the prophage is copied with the bacterial ___.",["chromosome"],"chromosome"],
+[26,"In the lysogenic cycle, an ___ signal causes the prophage to exit the chromosome.",["environmental"],"environmental signal"],
+[26,"In the lytic cycle, entry of phage DNA is followed by degradation of host ___.",["dna"],"host DNA"],
+[26,"Virus classification by host range: animal virus, plant virus, and ___.",["bacteriophages","bacteriophage","phages","phage"],"bacteriophages"],
+[47,"MHC stands for major ___ complex.",["histocompatibility"],"Major Histocompatibility Complex"],
+[47,"The heavy and light chains of an antibody are held together by ___ bonds.",["disulfide","disulphide","disulfide bridges"],"disulfide(이황화) bond"],
+[47,"The antigen-binding site of an antibody is formed by the ___ regions of the heavy and light chains.",["variable","v"],"variable region"],
+[47,"The ___ regions of an antibody determine its class and effector function.",["constant","c"],"constant region"],
+[47,"An antibody consists of two heavy chains and two ___ chains.",["light"],"light chains"],
+[47,"Antibodies are also called ___.",["immunoglobulins","immunoglobulin","ig"],"immunoglobulins (Ig)"],
+[46,"In sea urchins, the hydrolytic enzymes of the acrosome digest the egg's ___ coat.",["jelly"],"jelly coat"],
+[46,"The sperm-binding receptors are located on the ___ layer of the sea urchin egg.",["vitelline"],"vitelline layer"],
+[41,"The hypothalamus secretes ___, which causes the anterior pituitary to secrete TSH.",["trh"],"TRH (thyrotropin-releasing hormone)"],
+[41,"Insulin is secreted by ___ cells of the pancreas.",["beta","β","b"],"β cells"],
+[41,"A ___ hormone regulates the function of other endocrine glands.",["tropic"],"tropic hormone"]
+];
+F.push(...F2);
+
+/* 서술형(주관식): [chapter, question, [채점 포인트]] */
+const SA=[
+[26,"Compare the lytic cycle and the lysogenic cycle of phages.",["Lytic: phage reproduces and the host cell lyses (bursts), releasing new phages","Lytic steps: attachment → entry (host DNA degraded) → synthesis → assembly → release","Lysogenic: phage DNA integrates into the bacterial chromosome as a prophage","Prophage is replicated with the chromosome each time the cell divides; host is NOT killed","An environmental signal can trigger the prophage to exit and switch to the lytic cycle","Virulent phage = lytic only; temperate phage = both cycles"]],
+[26,"List the five steps of the lytic cycle in order.",["1. Attachment: tail fibers bind receptors on the host","2. Entry of phage DNA and degradation of host DNA","3. Synthesis of viral genomes and proteins","4. Assembly of heads, tails, and tail fibers into phages","5. Release: cell lyses, releasing new phages"]],
+[26,"Distinguish a prophage from a provirus.",["Prophage: phage DNA integrated into a BACTERIAL chromosome (lysogenic cycle)","Prophage can exit the chromosome and enter the lytic cycle","Provirus: viral DNA (e.g., HIV, made by reverse transcriptase) integrated into an ANIMAL host cell chromosome","Provirus never leaves the host genome; it is a permanent resident"]],
+[26,"Define epidemic, pandemic, and endemic, and give an example of each.",["Epidemic: widespread outbreak in a region or population (e.g., 2014 Ebola in West Africa)","Pandemic: global epidemic across many countries/continents (e.g., COVID-19, 1918 H1N1 Spanish flu)","Endemic: constantly present at a baseline level in a population (e.g., H1N2 in humans, pigs, birds)"]],
+[26,"Explain how the CRISPR-Cas system protects bacteria from phages.",["CRISPR = clustered regularly interspaced short palindromic repeats","After surviving infection, a piece of phage DNA is inserted between repeats as a spacer","The spacer is transcribed into RNA that guides Cas proteins","Cas protein cuts the matching phage DNA if the same phage infects again"]],
+[26,"Describe the replicative cycle of HIV.",["Glycoproteins on the envelope bind receptors on a white blood cell (helper T cell); virus enters","Reverse transcriptase makes DNA from the viral RNA (RNA → RNA-DNA hybrid → dsDNA)","Viral DNA integrates into host chromosome as a provirus","Host RNA polymerase transcribes the provirus into RNA","RNA serves as mRNA (viral proteins) and as genomes for new viruses; new viruses bud from the cell"]],
+[26,"Explain how prions cause disease. Give two examples.",["Prions are misfolded infectious proteins (no nucleic acid)","Normal cellular PrP is rich in α-helices; prion PrP has the same sequence but is rich in β-sheets","Prion PrP converts normal PrP into prion form → chain reaction → aggregates in brain","Slow-acting and virtually indestructible","Examples: scrapie (sheep), mad cow disease, Creutzfeldt-Jakob disease (humans)"]],
+[26,"Why can't antibiotics treat viral infections? How are viral diseases controlled?",["Antibiotics target bacterial structures/enzymes, which viruses lack; viruses use host machinery","Vaccines can prevent certain viral illnesses","Antiviral drugs can help treat but not cure viral infections"]],
+[41,"Explain negative feedback using the thyroid hormone pathway.",["Stimulus: thyroid hormone levels drop","Hypothalamus secretes TRH → anterior pituitary","Anterior pituitary secretes TSH (thyrotropin) → thyroid gland","Thyroid secretes T3 and T4; levels rise","T3/T4 inhibit TRH and TSH release → prevents overproduction (negative feedback)"]],
+[41,"Compare the response pathways of water-soluble and lipid-soluble hormones.",["Water-soluble (polypeptides, most amines): cannot cross membrane; bind receptor on plasma membrane","→ signal transduction pathway → cytoplasmic response or gene regulation","Lipid-soluble (steroids, thyroid hormone): diffuse through membrane","Bind receptors in cytoplasm or nucleus → hormone-receptor complex acts as transcription factor → gene regulation"]],
+[41,"Describe the five types of chemical signaling in animals.",["Endocrine: hormones travel in the blood to distant targets","Paracrine: act on nearby cells","Autocrine: act on the secreting cell itself","Synaptic: neurotransmitters across a synapse","Neuroendocrine: neurosecretory cells release neurohormones into the blood"]],
+[41,"Compare the posterior and anterior pituitary.",["Posterior: extension of the hypothalamus; hormones (ADH, oxytocin) made by hypothalamic neurosecretory cells, carried down axons, released into blood","ADH → kidney tubules; oxytocin → mammary glands, uterine muscles","Anterior: endocrine gland controlled by hypothalamic releasing/inhibiting hormones via portal vessels","Anterior hormones: FSH, LH, TSH, ACTH (tropic), prolactin, MSH (nontropic), GH (both)"]],
+[41,"Explain how insulin and glucagon regulate blood glucose.",["High blood glucose → β cells of pancreas secrete insulin → body cells take up glucose, liver stores glycogen → glucose falls","Low blood glucose → α cells secrete glucagon → liver breaks down glycogen and releases glucose → glucose rises","Antagonistic hormones; both are negative feedback"]],
+[47,"Describe the structure of an antibody (immunoglobulin).",["Y-shaped molecule of four polypeptide chains: two identical heavy chains and two identical light chains","Chains are held together and stabilized by disulfide bonds","Variable (V) regions at the tips of the arms form two identical antigen-binding sites","Constant (C) regions determine the antibody class and effector function","Binds a specific epitope on an antigen"]],
+[47,"Compare T cells and B cells.",["T cells mature in the thymus; B cells mature in bone marrow","B cell receptor: Y-shaped, 2 heavy + 2 light chains, binds intact antigen; becomes plasma cells that secrete antibodies (humoral)","T cell receptor: α and β chains, binds antigen fragments presented on MHC","Helper T (class II MHC, secretes cytokines) and cytotoxic T (class I MHC, kills infected cells: cell-mediated)","Both have V and C regions; both form memory cells"]],
+[47,"What does MHC stand for? Compare class I and class II MHC.",["MHC = Major Histocompatibility Complex","Class I: on almost all nucleated cells; presents antigen to cytotoxic T cells (CD8)","Class II: mainly on dendritic cells, macrophages, B cells (antigen-presenting cells); presents to helper T cells (CD4)","Matching MHC reduces transplant rejection"]],
+[47,"Compare the humoral and cell-mediated immune responses.",["Humoral: B cells → plasma cells secrete antibodies; act on pathogens/toxins in blood and lymph","Antibody functions: neutralization, opsonization, complement activation (MAC)","Cell-mediated: cytotoxic T cells destroy infected host cells using perforin and granzymes","Helper T cells aid both responses"]],
+[47,"Compare innate and adaptive immunity.",["Innate: all animals, immediate, nonspecific; barriers, chemical defenses, phagocytes, inflammation, NK cells","Adaptive (acquired): vertebrates only, slower, after innate","Adaptive: specificity, diversity, self-tolerance, memory; uses lymphocytes (B and T cells)"]],
+[46,"Describe the events of fertilization in a sea urchin.",["Acrosomal reaction: hydrolytic enzymes digest the jelly coat; acrosomal process binds receptors on the vitelline layer","Sperm and egg plasma membranes fuse; sperm nucleus enters","Fast block to polyspermy: membrane depolarization (Na⁺ influx)","Cortical reaction: Ca²⁺ wave → cortical granules release contents → fertilization envelope (slow block)","Egg activation: increased respiration and protein synthesis"]],
+[46,"Name the three germ layers and give structures each forms.",["Ectoderm: epidermis, nervous system (neural tube), neural crest","Mesoderm: notochord, muscles, skeleton, circulatory system, kidneys","Endoderm: lining of digestive tract, liver, pancreas, lungs"]]
+];
+
+/* 단어: [chapter, term, English definition, [alternative spellings]] */
+const V=[
+[26,"capsid","the protein shell that encloses the viral genome"],
+[26,"capsomere","protein subunit from which a capsid is built"],
+[26,"viral envelope","membrane derived from the host cell that surrounds some viral capsids",["envelope"]],
+[26,"bacteriophage","a virus that infects bacteria",["phage"]],
+[26,"host range","the limited number of host cell types a virus can infect"],
+[26,"obligate intracellular parasite","an organism or particle that can reproduce only within a host cell"],
+[26,"lytic cycle","phage replicative cycle that ends with lysis and death of the host cell",["lytic"]],
+[26,"lysogenic cycle","phage replicative cycle in which phage DNA is integrated into the host chromosome and replicated without killing the host",["lysogenic"]],
+[26,"virulent phage","a phage that reproduces only by the lytic cycle"],
+[26,"temperate phage","a phage capable of using both the lytic and lysogenic cycles"],
+[26,"prophage","phage DNA integrated into a bacterial chromosome"],
+[26,"provirus","viral DNA permanently integrated into an animal host cell chromosome"],
+[26,"retrovirus","an RNA virus that uses reverse transcriptase to make DNA from its RNA genome"],
+[26,"reverse transcriptase","enzyme that synthesizes DNA from an RNA template"],
+[26,"restriction enzyme","bacterial enzyme that cuts foreign DNA at specific sequences"],
+[26,"CRISPR-Cas system","bacterial defense that stores phage DNA spacers and uses Cas proteins to cut matching phage DNA",["crispr","crispr cas"]],
+[26,"emerging virus","a virus that suddenly becomes apparent in a population"],
+[26,"epidemic","a widespread outbreak of a disease in a region or population"],
+[26,"pandemic","a global epidemic"],
+[26,"endemic","a disease constantly present at a baseline level in a population"],
+[26,"prion","a misfolded infectious protein that causes brain disease"],
+[26,"vaccine","a harmless variant or derivative of a pathogen that stimulates immune defenses"],
+[26,"horizontal transmission","spread of a plant virus from an external source through damaged cell walls"],
+[26,"vertical transmission","inheritance of a virus from a parent"],
+[26,"hemagglutinin","influenza surface protein designated H"],
+[26,"neuraminidase","influenza surface protein designated N"],
+[41,"hormone","signaling molecule secreted into extracellular fluid that travels in the blood to target cells"],
+[41,"endocrine signaling","hormones travel through the bloodstream to target cells throughout the body",["endocrine"]],
+[41,"paracrine signaling","secreted molecules diffuse and act on nearby target cells",["paracrine"]],
+[41,"autocrine signaling","secreted molecules act on the secreting cell itself",["autocrine"]],
+[41,"synaptic signaling","neurotransmitters diffuse across a synapse to a target cell",["synaptic"]],
+[41,"neuroendocrine signaling","neurosecretory cells release neurohormones into the blood",["neuroendocrine"]],
+[41,"neurohormone","a hormone secreted by a neurosecretory cell"],
+[41,"pheromone","chemical released into the environment to communicate with members of the same species"],
+[41,"endocrine gland","a ductless gland that secretes hormones into the blood"],
+[41,"exocrine gland","a gland with ducts that carry secretions onto body surfaces or into body cavities"],
+[41,"negative feedback","a response that reduces the initial stimulus"],
+[41,"positive feedback","a response that reinforces the stimulus, producing an even greater response"],
+[41,"tropic hormone","a hormone that regulates the function of other endocrine glands",["tropic"]],
+[41,"hypothalamus","brain region that integrates the endocrine and nervous systems and controls the pituitary"],
+[41,"posterior pituitary","extension of the hypothalamus that releases ADH and oxytocin"],
+[41,"anterior pituitary","endocrine gland that secretes FSH, LH, TSH, ACTH, prolactin, MSH, and GH"],
+[41,"portal vessels","blood vessels carrying hypothalamic hormones to the anterior pituitary",["portal vessel"]],
+[41,"insulin","pancreatic β cell hormone that lowers blood glucose"],
+[41,"glucagon","pancreatic α cell hormone that raises blood glucose"],
+[41,"TSH","anterior pituitary hormone that stimulates the thyroid; also called thyrotropin",["thyroid stimulating hormone","thyrotropin"]],
+[41,"ACTH","anterior pituitary hormone that stimulates the adrenal cortex",["adrenocorticotropic hormone"]],
+[41,"growth hormone","anterior pituitary hormone with tropic and nontropic effects; stimulates IGF release from liver",["gh"]],
+[41,"parathyroid hormone","hormone that raises blood calcium levels",["pth"]],
+[41,"calcitonin","thyroid hormone that lowers blood calcium levels"],
+[41,"ADH","posterior pituitary hormone that acts on kidney tubules to increase water retention",["antidiuretic hormone","vasopressin"]],
+[41,"oxytocin","posterior pituitary hormone that stimulates uterine contraction and milk release"],
+[41,"prolactin","anterior pituitary hormone that stimulates milk production by mammary glands"],
+[41,"melatonin","pineal gland hormone involved in biological rhythms"],
+[41,"epinephrine","adrenal medulla amine hormone of the fight-or-flight response",["adrenaline"]],
+[41,"cortisol","glucocorticoid from the adrenal cortex in the long-term stress response",["glucocorticoid"]],
+[41,"aldosterone","mineralocorticoid from the adrenal cortex that regulates salt and water balance",["mineralocorticoid"]],
+[41,"thyroid hormone","the only iodine-containing molecule synthesized in the body (T3 and T4)",["thyroxine","t4"]],
+[41,"endocrine disruptor","a molecule that interrupts the normal function of a hormone pathway",["edc"]],
+[41,"anti-Müllerian hormone","hormone from the testis that causes the female duct to regress",["amh","anti mullerian hormone"]],
+[46,"zygote","diploid cell formed by fertilization"],
+[46,"acrosome","vesicle at the sperm tip containing hydrolytic enzymes"],
+[46,"jelly coat","outermost layer of a sea urchin egg digested by acrosomal enzymes"],
+[46,"vitelline layer","extracellular layer of the sea urchin egg bearing sperm-binding receptors"],
+[46,"cortical reaction","release of cortical granule contents after fertilization, forming the fertilization envelope"],
+[46,"fertilization envelope","hardened layer that forms the slow block to polyspermy"],
+[46,"zona pellucida","extracellular matrix of the mammalian egg"],
+[46,"cleavage","rapid cell division without growth after fertilization"],
+[46,"blastomere","a cell produced during cleavage"],
+[46,"blastula","hollow ball of cells formed by cleavage"],
+[46,"blastocoel","fluid-filled cavity of the blastula"],
+[46,"gastrulation","rearrangement of blastula cells into a three-layered embryo"],
+[46,"archenteron","primitive gut formed during gastrulation"],
+[46,"blastopore","opening of the archenteron in the gastrula"],
+[46,"ectoderm","outer germ layer; forms epidermis and nervous system"],
+[46,"mesoderm","middle germ layer; forms notochord, muscle, and skeleton"],
+[46,"endoderm","inner germ layer; lines the digestive tract"],
+[46,"primitive streak","thickened midline through which cells move inward in chick gastrulation"],
+[46,"blastocyst","human equivalent of the blastula"],
+[46,"inner cell mass","cluster of cells in the blastocyst that develops into the embryo"],
+[46,"trophoblast","outer layer of the blastocyst that initiates implantation"],
+[46,"chorion","extraembryonic membrane that functions in gas exchange"],
+[46,"amnion","extraembryonic membrane that encloses the amniotic fluid"],
+[46,"allantois","extraembryonic membrane that disposes of waste and aids gas exchange"],
+[46,"yolk sac","extraembryonic membrane that encloses the yolk"],
+[46,"amniote","an animal whose embryo develops in a fluid-filled sac (birds, reptiles, mammals)"],
+[46,"notochord","rod formed from dorsal mesoderm along the dorsal side of the embryo"],
+[46,"neural tube","structure that becomes the central nervous system"],
+[46,"neural crest","cells that migrate from the neural tube and form nerves, teeth parts, and skull bones"],
+[46,"induction","process in which cells or tissues cause a developmental change in nearby cells"],
+[46,"apoptosis","programmed cell death"],
+[46,"determination","process by which a cell becomes committed to a particular fate"],
+[46,"differentiation","resulting specialization of a cell in structure and function"],
+[46,"cytoplasmic determinants","maternal substances in the egg that influence early development",["cytoplasmic determinant"]],
+[46,"totipotent","able to develop into all the cell types of the adult"],
+[46,"organizer","the dorsal lip of the blastopore, which induces the embryo body plan",["spemann organizer"]],
+[46,"positional information","molecular cues that tell a cell where it is relative to the body axes"],
+[46,"apical ectodermal ridge","limb bud region controlling proximal-distal growth",["aer"]],
+[46,"zone of polarizing activity","limb bud region specifying the anterior-posterior axis",["zpa"]],
+[46,"situs inversus","reversal of the normal left-right asymmetry of organs"],
+[46,"morphogenesis","process by which cells occupy their appropriate locations and shape the body"],
+[46,"convergent extension","movement in which cells of a tissue become narrower and longer"],
+[47,"innate immunity","defense active immediately upon infection, common to all animals",["innate"]],
+[47,"adaptive immunity","specific, slower defense with memory found in vertebrates",["acquired immunity","adaptive"]],
+[47,"pathogen","an agent that causes disease"],
+[47,"lysozyme","enzyme that digests bacterial cell walls"],
+[47,"interferon","protein that provides innate defense against viral infection"],
+[47,"complement system","about 30 blood proteins that can lyse cells and aid inflammation",["complement"]],
+[47,"phagocytosis","engulfing and digesting of pathogens by white blood cells"],
+[47,"Toll-like receptor","receptor recognizing molecules common to groups of pathogens",["tlr"]],
+[47,"histamine","chemical released by mast cells that dilates capillaries"],
+[47,"natural killer cell","cell that attacks cancerous or infected cells lacking class I MHC",["nk cell"]],
+[47,"antigen","a substance that elicits a response from a B or T cell"],
+[47,"epitope","small region of an antigen bound by an antigen receptor",["antigenic determinant"]],
+[47,"antibody","protein secreted by plasma cells that binds a specific antigen",["immunoglobulin"]],
+[47,"lymphocyte","white blood cell that recognizes antigens (B or T cell)"],
+[47,"MHC","major histocompatibility complex; host proteins that display antigen fragments",["major histocompatibility complex"]],
+[47,"heavy chain","the longer of the two polypeptide types in an antibody"],
+[47,"light chain","the shorter of the two polypeptide types in an antibody"],
+[47,"disulfide bond","covalent bond linking antibody chains and stabilizing the structure",["disulfide bridge","disulfide"]],
+[47,"variable region","part of an antibody or TCR that differs between molecules and binds antigen",["v region"]],
+[47,"constant region","part of an antibody that is similar within a class and determines effector function",["c region"]],
+[47,"cytotoxic T cell","T cell that recognizes class I MHC and kills infected cells"],
+[47,"helper T cell","T cell that recognizes class II MHC and secretes cytokines"],
+[47,"plasma cell","antibody-secreting effector cell of humoral immunity"],
+[47,"memory cell","long-lived lymphocyte that gives a faster secondary response"],
+[47,"clonal selection","proliferation of a lymphocyte that binds its specific antigen into clones"],
+[47,"cytokine","signaling protein that activates other immune cells"],
+[47,"humoral immune response","antibody-mediated defense in blood and lymph",["humoral"]],
+[47,"cell-mediated immune response","defense in which T cells destroy infected host cells",["cell mediated","cell-mediated"]],
+[47,"neutralization","antibodies blocking viral surface proteins to prevent infection"],
+[47,"opsonization","antibodies coating bacteria to promote phagocytosis"],
+[47,"membrane attack complex","complement pore that lyses foreign cells",["mac"]],
+[47,"perforin","protein from cytotoxic T cells that forms pores in target cells"],
+[47,"self-tolerance","lack of reactivity against an animal's own molecules and cells"],
+[47,"active immunity","immunity produced by one's own immune response, with memory"],
+[47,"passive immunity","immunity from antibodies transferred from another individual"],
+[47,"allergen","an antigen that triggers an allergy"],
+[47,"autoimmune disease","condition in which the immune system turns against the body's own molecules"],
+[47,"antigenic variation","pathogen changing its epitope expression to evade immunity"],
+[47,"latency","inactive state of a virus within the host"]
+];
+
+const HOT=/MHC|histocompat|feedback|signal|crine|T cell|B cell|lymphocyte|disulfide|variable|constant|heavy chain|light chain|antibod|immunoglobulin|jelly|vitelline|acrosom|polyspermy|lytic|lysogen|epidemic|pandemic|endemic|phage|hormone|pituitary|TSH|TRH|insulin|glucagon/i;
+const vm=V.map((x,i)=>{const others=shuffle(V.filter(y=>y[0]==x[0]&&y!==x)).slice(0,4).map(y=>y[1]);
+  return {id:"v"+i,t:"m",v:1,c:x[0],q:"Which term matches this definition?\n“"+x[2]+"”",o:[x[1],...others],a:0,e:x[1]+" = "+x[2],hot:1}});
+const vf=V.map((x,i)=>({id:"w"+i,t:"f",v:1,c:x[0],q:x[2]+" → ___",a:[x[1],...(x[3]||[])],e:x[1],hot:1}));
+const Q=[...M.map((x,i)=>({id:"m"+i,t:"m",c:x[0],q:x[1],o:x[2],a:x[3],e:x[4]})),...F.map((x,i)=>({id:"f"+i,t:"f",c:x[0],q:x[1],a:x[2],e:x[3]})),
+  ...SA.map((x,i)=>({id:"s"+i,t:"s",c:x[0],q:x[1],a:x[2],e:"",hot:1})),...vm,...vf];
+for(const x of Q)if(!x.hot)x.hot=x.c==26||HOT.test(x.q+" "+(x.o||x.a).join(" ")+" "+x.e)?1:0;
+const byId=Object.fromEntries(Q.map(x=>[x.id,x]));
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="bio2quiz-v1";
+let db={seen:{},wrong:[]};
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&r.seen)db=r}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+let cfg={chs:[26,41,46,47],mode:"mix",n:10,hot:1};
+const modeOk=x=>({mix:true,mcq:x.t=="m"&&!x.v,fill:x.t=="f"&&!x.v,essay:x.t=="s",vocab:!!x.v})[cfg.mode];
+let S=null;
+
+function stats(){
+  let r=0,w=0;for(const k in db.seen){r+=db.seen[k][0];w+=db.seen[k][1]}
+  $("tSolved").textContent=Object.keys(db.seen).length+"/"+Q.length;
+  $("tAcc").textContent=r+w?Math.round(r/(r+w)*100)+"%":"–";
+  $("tWrong").textContent=db.wrong.length;
+  $("bWrong").disabled=!db.wrong.length;
+  $("chs").innerHTML=Object.keys(CH).map(c=>{
+    const qs=Q.filter(x=>x.c==c),seen=qs.filter(x=>db.seen[x.id]).length;
+    const on=cfg.chs.includes(+c);
+    return `<button class="ch" data-c="${c}" aria-pressed="${on}"><b>${CH[c]}</b><small>${CHK[c]} · 객관식 ${qs.filter(x=>x.t=="m"&&!x.v).length} · 빈칸 ${qs.filter(x=>x.t=="f"&&!x.v).length} · 서술 ${qs.filter(x=>x.t=="s").length} · 단어 ${qs.filter(x=>x.v&&x.t=="m").length}<br>${seen}/${qs.length} 풂</small><div class="meter"><i style="width:${seen/qs.length*100}%"></i></div></button>`}).join("");
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(v){for(const x of ["vHome","vQuiz","vDone"])$(x).classList.toggle("hide",x!==v);window.scrollTo(0,0)}
+
+function start(ids){
+  let pool;
+  if(ids)pool=ids.map(i=>byId[i]).filter(Boolean);
+  else{
+    pool=Q.filter(x=>cfg.chs.includes(x.c)&&modeOk(x)&&(!cfg.hot||x.hot));
+    const fresh=shuffle(pool.filter(x=>!db.seen[x.id])),old=shuffle(pool.filter(x=>db.seen[x.id]));
+    old.sort((a,b)=>(db.seen[b.id][1]-db.seen[b.id][0])-(db.seen[a.id][1]-db.seen[a.id][0]));
+    pool=[...fresh,...old].slice(0,cfg.n);
+  }
+  pool=shuffle(pool.slice());
+  if(!pool.length)return;
+  S={list:pool.map(x=>({id:x.id,ord:x.t=="m"?shuffle(x.o.map((_,i)=>i)):null})),i:0,res:[],done:false,ids:ids||null};
+  show("vQuiz");render();
+}
+function render(){
+  const it=S.list[S.i],x=byId[it.id];S.done=false;
+  $("pg").style.width=(S.i/S.list.length*100)+"%";
+  $("cnt").textContent=(S.i+1)+" / "+S.list.length;
+  const tl=x.t=="s"?"서술형 (주관식)":x.v?(x.t=="m"?"Vocabulary":"Vocabulary · 직접 쓰기"):x.t=="m"?"Multiple choice":"Fill in the blank";
+  $("tags").innerHTML=`<span class="tag">${CH[x.c]}</span><span class="tag ${x.t=="f"?"f":x.t=="s"?"s":""}">${tl}</span>`;
+  $("fb").className="fb";$("fb").innerHTML="";$("bNext").classList.add("hide");
+  if(x.t=="s"){
+    $("q").textContent=x.q;
+    $("area").innerHTML=`<textarea id="ta" placeholder="영어로 핵심만 적어보세요 (머릿속으로 떠올려도 OK)"></textarea><div class="self"><button class="btn" id="bReveal">모범답안 보기</button></div>`;
+  }else if(x.t=="m"){
+    $("q").textContent=x.q;
+    $("area").innerHTML=`<div class="opts">${it.ord.map((oi,k)=>`<button class="opt" data-k="${k}"><span class="k">${"ABCDE"[k]}</span><span>${esc(x.o[oi])}</span></button>`).join("")}</div>`;
+  }else{
+    $("q").innerHTML=esc(x.q).replace("___",'<span class="blank">?</span>');
+    $("area").innerHTML=`<form class="fill" id="ff"><input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영어 단어 입력"><button class="btn" type="submit">확인</button><button class="btn ghost" type="button" id="bIdk">모르겠어요</button></form>`;
+    setTimeout(()=>{const i=$("inp");if(i&&matchMedia("(hover:hover)").matches)i.focus()},30);
+  }
+}
+const norm=s=>s.toLowerCase().replace(/β/g,"beta").replace(/α/g,"alpha").replace(/[^a-z0-9]/g,"");
+function okFill(v,arr){const n=norm(v);if(!n)return false;return arr.some(a=>{const b=norm(a);return n===b||n===b+"s"||n+"s"===b||n===b.replace(/es$/,"")})}
+function record(id,right){
+  const s=db.seen[id]||(db.seen[id]=[0,0]);s[right?0:1]++;
+  db.wrong=db.wrong.filter(w=>w!==id);if(!right)db.wrong.push(id);save();
+}
+function answer(right,html){
+  const it=S.list[S.i],x=byId[it.id];S.done=true;
+  S.res.push({id:it.id,right});record(it.id,right);
+  $("fb").className="fb show "+(right?"ok":"no");
+  $("fb").innerHTML=`<b class="${right?"ok-t":"no-t"}">${right?"정답!":"오답"}</b>${html||""}<div>${esc(x.e)}</div>`;
+  $("bNext").textContent=S.i+1<S.list.length?"다음":"결과 보기";
+  $("bNext").classList.remove("hide");
+  if(matchMedia("(hover:hover)").matches)$("bNext").focus();
+}
+function pick(k){
+  if(S.done)return;
+  const it=S.list[S.i],x=byId[it.id],btns=[...document.querySelectorAll(".opt")];
+  if(!btns[k])return;
+  const ck=it.ord.indexOf(x.a);
+  btns.forEach(b=>b.disabled=true);btns[ck].classList.add("ok");
+  if(k!==ck)btns[k].classList.add("no");
+  answer(k===ck,k===ck?"":`<div class="ans">정답: ${"ABCDE"[ck]}. ${esc(x.o[x.a])}</div>`);
+}
+function check(idk){
+  if(S.done)return;
+  const x=byId[S.list[S.i].id],inp=$("inp"),v=idk?"":inp.value.trim();
+  if(!idk&&!v){inp.focus();return}
+  const r=okFill(v,x.a);
+  inp.disabled=true;inp.classList.add(r?"ok":"no");
+  document.querySelectorAll("#ff button").forEach(b=>b.disabled=true);
+  $("q").innerHTML=esc(x.q).replace("___",`<span class="blank">${esc(x.a[0])}</span>`);
+  answer(r,r?"":`<div class="ans">정답: ${esc(x.a[0])}</div>${v?'<button class="chip" id="bOver" style="margin:8px 0">오타였어요, 맞은 걸로</button>':""}`);
+}
+function reveal(){
+  const x=byId[S.list[S.i].id];
+  $("bReveal").remove();$("ta").readOnly=true;
+  $("fb").className="fb show ok";
+  $("fb").innerHTML=`<b>채점 포인트</b><ul class="keys">${x.a.map(k=>`<li>${esc(k)}</li>`).join("")}</ul><div class="self"><button class="btn" id="bSelfOk">대부분 썼어요</button><button class="btn alt" id="bSelfNo">부족했어요</button></div>`;
+}
+function selfMark(r){
+  const it=S.list[S.i];S.done=true;S.res.push({id:it.id,right:r});record(it.id,r);
+  document.querySelector("#fb .self").remove();
+  $("fb").className="fb show "+(r?"ok":"no");
+  $("bNext").textContent=S.i+1<S.list.length?"다음":"결과 보기";$("bNext").classList.remove("hide");
+}
+function override(){
+  const last=S.res[S.res.length-1];if(!last||last.right)return;
+  last.right=true;const s=db.seen[last.id];s[1]--;s[0]++;db.wrong=db.wrong.filter(w=>w!==last.id);save();
+  $("fb").className="fb show ok";$("bOver")?.remove();$("inp").className="ok";
+  $("fb").querySelector("b").className="ok-t";$("fb").querySelector("b").textContent="정답 처리됨";
+}
+function next(){
+  if(!S.done)return;
+  if(S.i+1<S.list.length){S.i++;render();window.scrollTo(0,0)}else finish();
+}
+function finish(){
+  const r=S.res.filter(x=>x.right).length,n=S.res.length;
+  $("sc").textContent=r+"/"+n;$("scS").textContent=Math.round(r/n*100)+"%";
+  $("scMsg").textContent=r===n?"전부 맞혔어요. 다음 세트로 넘어가도 돼요.":`틀린 ${n-r}문제는 오답노트에 저장됐어요.`;
+  const miss=S.res.filter(x=>!x.right).map(x=>byId[x.id]);
+  $("miss").innerHTML=miss.map(x=>`<li><div class="mq">${esc(x.t=="m"?x.q:x.q.replace("___","____"))}</div><div class="ma">${x.t=="s"?x.a.map(esc).join("<br>"):esc(x.t=="m"?x.o[x.a]:x.a[0])}</div><div class="me">${esc(x.e)}</div></li>`).join("");
+  $("bRetryMiss").classList.toggle("hide",!miss.length);
+  S.missIds=miss.map(x=>x.id);
+  show("vDone");stats();
+}
+
+$("chs").addEventListener("click",e=>{const b=e.target.closest(".ch");if(!b)return;const c=+b.dataset.c;
+  cfg.chs=cfg.chs.includes(c)?cfg.chs.filter(x=>x!==c):[...cfg.chs,c];if(!cfg.chs.length)cfg.chs=[c];stats();$("bStart").disabled=false});
+$("modes").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cfg.mode=b.dataset.m;document.querySelectorAll("#modes .chip").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$("nums").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cfg.n=+b.dataset.n;document.querySelectorAll("#nums .chip").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$("bStart").onclick=()=>start();
+$("bWrong").onclick=()=>db.wrong.length&&start(db.wrong.slice(-Math.min(cfg.n,db.wrong.length)));
+$("bReset").onclick=()=>$("resetAsk").classList.remove("hide");
+$("bResetNo").onclick=()=>$("resetAsk").classList.add("hide");
+$("bResetYes").onclick=()=>{db={seen:{},wrong:[]};save();$("resetAsk").classList.add("hide");stats()};
+$("area").addEventListener("click",e=>{const o=e.target.closest(".opt");if(o)pick(+o.dataset.k);if(e.target.id==="bIdk")check(true);if(e.target.id==="bReveal")reveal()});
+$("scope").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cfg.hot=+b.dataset.h;document.querySelectorAll("#scope .chip").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$("area").addEventListener("submit",e=>{e.preventDefault();check(false)});
+$("fb").addEventListener("click",e=>{if(e.target.id==="bOver")override();if(e.target.id==="bSelfOk")selfMark(true);if(e.target.id==="bSelfNo")selfMark(false)});
+$("bNext").onclick=next;
+$("bQuit").onclick=()=>{if(S&&S.res.length)finish();else{show("vHome");stats()}};
+$("bAgain").onclick=()=>start(S.ids?S.ids:undefined);
+$("bRetryMiss").onclick=()=>start(S.missIds);
+$("bHome").onclick=()=>{show("vHome");stats()};
+document.addEventListener("keydown",e=>{
+  if($("vQuiz").classList.contains("hide")||$("pQuiz").classList.contains("hide")||!S)return;
+  if(e.target.tagName==="TEXTAREA")return;
+  const inInput=e.target.tagName==="INPUT";
+  if(!inInput&&/^[1-5]$/.test(e.key)&&byId[S.list[S.i].id].t=="m"){pick(+e.key-1);e.preventDefault()}
+  else if(e.key==="Enter"&&S.done&&e.target.id!=="bNext"&&e.target.id!=="bOver"){next();e.preventDefault()}
+});
+
+/* ===== 단어장 ===== */
+const KO={"capsid":"캡시드 (바이러스 단백질 껍질)","capsomere":"캡소미어 (캡시드 소단위)","viral envelope":"바이러스 외피","bacteriophage":"박테리오파지 (세균을 감염시키는 바이러스)","host range":"숙주 범위","obligate intracellular parasite":"절대 세포내 기생체","lytic cycle":"용균성 주기","lysogenic cycle":"용원성 주기","virulent phage":"독성 파지","temperate phage":"온건성 파지","prophage":"프로파지 (세균 염색체에 삽입된 파지 DNA)","provirus":"프로바이러스 (동물 염색체에 삽입된 바이러스 DNA)","retrovirus":"레트로바이러스","reverse transcriptase":"역전사효소","restriction enzyme":"제한효소","CRISPR-Cas system":"크리스퍼-카스 시스템 (세균의 적응 면역)","emerging virus":"신종 바이러스","epidemic":"유행병 (지역적 대유행)","pandemic":"범유행 (세계적 대유행)","endemic":"풍토병","prion":"프리온 (감염성 단백질)","vaccine":"백신","horizontal transmission":"수평 전파","vertical transmission":"수직 전파","hemagglutinin":"헤마글루티닌 (H)","neuraminidase":"뉴라미니다아제 (N)",
+"hormone":"호르몬","endocrine signaling":"내분비 신호","paracrine signaling":"측분비 (주변분비) 신호","autocrine signaling":"자가분비 신호","synaptic signaling":"시냅스 신호","neuroendocrine signaling":"신경내분비 신호","neurohormone":"신경호르몬","pheromone":"페로몬","endocrine gland":"내분비샘","exocrine gland":"외분비샘","negative feedback":"음성 피드백","positive feedback":"양성 피드백","tropic hormone":"자극 (향성) 호르몬","hypothalamus":"시상하부","posterior pituitary":"뇌하수체 후엽","anterior pituitary":"뇌하수체 전엽","portal vessels":"문맥 (시상하부-전엽 혈관)","insulin":"인슐린","glucagon":"글루카곤","TSH":"갑상샘자극호르몬","ACTH":"부신피질자극호르몬","growth hormone":"성장호르몬","parathyroid hormone":"부갑상샘호르몬","calcitonin":"칼시토닌","ADH":"항이뇨호르몬","oxytocin":"옥시토신","prolactin":"프로락틴 (젖분비호르몬)","melatonin":"멜라토닌","epinephrine":"에피네프린 (아드레날린)","cortisol":"코르티솔 (당질코르티코이드)","aldosterone":"알도스테론 (무기질코르티코이드)","thyroid hormone":"갑상샘호르몬 (T3, T4)","endocrine disruptor":"내분비 교란물질","anti-Müllerian hormone":"뮐러관 억제 호르몬 (AMH)",
+"zygote":"접합자 (수정란)","acrosome":"첨체","jelly coat":"젤리층","vitelline layer":"난황막","cortical reaction":"피층 반응","fertilization envelope":"수정막","zona pellucida":"투명대","cleavage":"난할","blastomere":"할구","blastula":"포배","blastocoel":"포배강","gastrulation":"낭배 형성","archenteron":"원장 (원시 소화관)","blastopore":"원구","ectoderm":"외배엽","mesoderm":"중배엽","endoderm":"내배엽","primitive streak":"원시선","blastocyst":"배반포","inner cell mass":"내세포괴","trophoblast":"영양막","chorion":"융모막","amnion":"양막","allantois":"요막","yolk sac":"난황낭","amniote":"양막류","notochord":"척삭","neural tube":"신경관","neural crest":"신경능","induction":"유도","apoptosis":"세포자멸사 (예정된 세포 죽음)","determination":"결정","differentiation":"분화","cytoplasmic determinants":"세포질 결정인자","totipotent":"전능성","organizer":"형성체 (오거나이저)","positional information":"위치 정보","apical ectodermal ridge":"정단 외배엽 능선 (AER)","zone of polarizing activity":"극성화 활성 부위 (ZPA)","situs inversus":"내장 역위 (좌우 반전)","morphogenesis":"형태 형성","convergent extension":"수렴 신장",
+"innate immunity":"선천 면역","adaptive immunity":"적응 (후천) 면역","pathogen":"병원체","lysozyme":"리소자임","interferon":"인터페론","complement system":"보체계","phagocytosis":"식세포 작용","Toll-like receptor":"톨 유사 수용체 (TLR)","histamine":"히스타민","natural killer cell":"자연살해세포 (NK 세포)","antigen":"항원","epitope":"항원 결정기","antibody":"항체 (면역글로불린)","lymphocyte":"림프구","MHC":"주조직적합성 복합체","heavy chain":"중쇄","light chain":"경쇄","disulfide bond":"이황화 결합","variable region":"가변 부위","constant region":"불변 부위","cytotoxic T cell":"세포독성 T세포","helper T cell":"보조 T세포","plasma cell":"형질세포","memory cell":"기억세포","clonal selection":"클론 선택","cytokine":"사이토카인","humoral immune response":"체액성 면역 반응","cell-mediated immune response":"세포성 면역 반응","neutralization":"중화","opsonization":"옵소닌화","membrane attack complex":"막 공격 복합체 (MAC)","perforin":"퍼포린","self-tolerance":"자기 관용","active immunity":"능동 면역","passive immunity":"수동 면역","allergen":"알레르겐","autoimmune disease":"자가면역 질환","antigenic variation":"항원 변이","latency":"잠복"};
+const WK="bio2words-v1";
+let WL={};try{WL=JSON.parse(localStorage.getItem(WK)||"{}")||{}}catch(e){}
+const wsave=()=>{try{localStorage.setItem(WK,JSON.stringify(WL))}catch(e){}};
+const LVN=["✕","△","○"];const LVT=["못외움","반정도","다외움"];
+const W=V.map(x=>({c:x[0],t:x[1],d:x[2],k:KO[x[1]]||""}));
+const lvOf=w=>WL[w.t]||0;
+let wc={ch:0,bin:-1,view:"card",dir:0,cover:0},deck=[],wi=0,flipped=false;
+function wFiltered(){return W.filter(w=>(!wc.ch||w.c==wc.ch)&&(wc.bin<0||lvOf(w)==wc.bin))}
+function wBuild(sh){deck=wFiltered();if(sh)shuffle(deck);wi=0;flipped=false}
+function wTop(){
+  const pool=W.filter(w=>!wc.ch||w.c==wc.ch),n=[0,0,0];pool.forEach(w=>n[lvOf(w)]++);
+  $("bins").innerHTML=[[-1,"전체",pool.length],[0,"✕",n[0]],[1,"△",n[1]],[2,"○",n[2]]].map(([b,l,c])=>`<button class="bin" data-b="${b}" aria-pressed="${wc.bin==b}"><b>${c}</b><span>${l}</span></button>`).join("");
+  $("wstack").innerHTML=pool.length?`<i class="s2" style="width:${n[2]/pool.length*100}%"></i><i class="s1" style="width:${n[1]/pool.length*100}%"></i>`:"";
+  $("wch").innerHTML=[[0,"전체 챕터"],...Object.keys(CH).map(c=>[+c,"Ch."+c+" "+CHK[c]])].map(([c,l])=>`<button class="chip" data-c="${c}" aria-pressed="${wc.ch==c}">${esc(l)}</button>`).join("");
+  $("tWords").textContent=W.filter(w=>lvOf(w)==2).length+"/"+W.length;
+}
+function wCard(){
+  const empty=!deck.length;
+  $("wEmpty").classList.toggle("hide",!empty);
+  $("wCardBox").classList.toggle("hide",empty||wc.view!="card");
+  $("wListBox").classList.toggle("hide",empty||wc.view!="list");
+  if(empty)return;
+  if(wc.view=="list")return wList();
+  wi=Math.max(0,Math.min(wi,deck.length-1));
+  const w=deck[wi],l=lvOf(w);
+  const front=wc.dir?`<div class="ko">${esc(w.k)}</div>`:`<div class="term">${esc(w.t)}</div>`;
+  const back=wc.dir?`<div class="term">${esc(w.t)}</div><div class="df">${esc(w.d)}</div>`:`<div class="ko">${esc(w.k)}</div><div class="df">${esc(w.d)}</div>`;
+  $("wcard").innerHTML=`<div class="cm"><span>Ch.${w.c}</span><span class="sy">${WL[w.t]===undefined?"":LVN[l]}</span></div>${front}${flipped?back:`<div class="hint">눌러서 ${wc.dir?"영어":"뜻"} 보기</div>`}`;
+  document.querySelectorAll("#wlv button").forEach(b=>b.classList.toggle("on",+b.dataset.l===l&&WL[w.t]!==undefined));
+  $("wpos").textContent=(wi+1)+" / "+deck.length;
+  $("wPrev").disabled=wi===0;$("wNext").disabled=wi===deck.length-1;
+}
+function wList(){
+  $("wl").className="wl"+(wc.cover?" cover":"")+(wc.dir?" coverEn":"");
+  $("wl").innerHTML=deck.map((w,i)=>{const l=lvOf(w),set=WL[w.t]!==undefined;return `<li data-i="${i}"><span class="t">${esc(w.t)}</span><div class="seg">${LVN.map((n,j)=>`<button data-l="${j}" aria-label="${LVT[j]}" class="${set&&l===j?"on":""}">${n}</button>`).join("")}</div><span class="k2">${esc(w.k)}</span><span class="d">${esc(w.d)}</span></li>`}).join("");
+}
+function wSet(w,l){WL[w.t]=l;wsave();wTop()}
+function wRate(l){
+  if(!deck.length)return;
+  wSet(deck[wi],l);
+  if(wi<deck.length-1){wi++;flipped=false}
+  wCard();
+}
+$("bins").addEventListener("click",e=>{const b=e.target.closest(".bin");if(!b)return;wc.bin=+b.dataset.b;wBuild();wTop();wCard()});
+$("wch").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;wc.ch=+b.dataset.c;wBuild();wTop();wCard()});
+$("wvCard").onclick=()=>{wc.view="card";$("wvCard").setAttribute("aria-pressed",true);$("wvList").setAttribute("aria-pressed",false);wCard()};
+$("wvList").onclick=()=>{wc.view="list";$("wvList").setAttribute("aria-pressed",true);$("wvCard").setAttribute("aria-pressed",false);wCard()};
+$("wDir").onclick=()=>{wc.dir^=1;$("wDir").setAttribute("aria-pressed",!!wc.dir);flipped=false;wCard();if(wc.view=="list")wList()};
+$("wShuf").onclick=()=>{wBuild(true);wCard()};
+$("wCover").onclick=()=>{wc.cover^=1;$("wCover").setAttribute("aria-pressed",!!wc.cover);wList()};
+$("wcard").onclick=()=>{flipped=!flipped;wCard()};
+$("wlv").addEventListener("click",e=>{const b=e.target.closest("button");if(b)wRate(+b.dataset.l)});
+$("wPrev").onclick=()=>{if(wi>0){wi--;flipped=false;wCard()}};
+$("wNext").onclick=()=>{if(wi<deck.length-1){wi++;flipped=false;wCard()}};
+$("wl").addEventListener("click",e=>{const li=e.target.closest("li");if(!li)return;const b=e.target.closest(".seg button");
+  if(b){wSet(deck[+li.dataset.i],+b.dataset.l);li.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b))}else li.classList.toggle("open")});
+document.addEventListener("keydown",e=>{
+  if($("pWords").classList.contains("hide")||wc.view!="card"||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key===" "){e.preventDefault();flipped=!flipped;wCard()}
+  else if(/^[123]$/.test(e.key))wRate(+e.key-1);
+  else if(e.key==="ArrowRight")$("wNext").click();
+  else if(e.key==="ArrowLeft")$("wPrev").click();
+});
+
+/* ===== 마인드맵 ===== */
+const MAP={
+26:["Introduction to Viruses","바이러스 구조 → 복제 → 질병",[
+ ["26.1 구조: 핵산 + 단백질 껍질",[
+  ["바이러스란?",["바이러스(virus): 단백질 껍질에 유전자가 싸인 감염성 입자(infectious particle)","세포가 아니고, 원핵세포보다도 훨씬 단순해요","숙주 세포(host cell) 밖에서는 증식도 대사(metabolism)도 못 해요","생물과 화학물질의 중간 단계라서 “빌린 삶(borrowed life)”이라고 해요"]],
+  ["크기 비교",["적혈구(red blood cell) 10,000 nm > 대장균(E. coli) 1000×3000 nm","천연두 바이러스(smallpox) 200×300 nm > T4 파지 50×225 nm","담배 모자이크 바이러스(TMV) 15×300 nm, 막대 모양","소아마비 바이러스(poliovirus) 30 nm > 세균 리보솜(ribosome) 25 nm > MS2 파지 24 nm"]],
+  ["바이러스 유전체(viral genome)",["이중가닥 DNA(dsDNA), 단일가닥 DNA(ssDNA), 이중가닥 RNA(dsRNA), 단일가닥 RNA(ssRNA) 중 하나예요","핵산 종류에 따라 DNA 바이러스(DNA virus), RNA 바이러스(RNA virus)로 불러요","선형(linear) 또는 원형(circular) 분자 하나로 되어 있어요","유전자 수는 3개부터 수천 개까지예요"]],
+  ["캡시드(capsid)",["캡시드(capsid): 유전체를 감싸는 단백질 껍질","캡소미어(capsomere): 캡시드를 이루는 단백질 소단위","모양: 나선형(helical, TMV), 정이십면체(icosahedral, 아데노바이러스), 복합형(complex, T4 파지)"]],
+  ["외피(envelope)",["숙주 세포막(host cell membrane)에서 유래해요","바이러스 분자와 숙주 분자가 섞여 있어요","외피의 당단백질(glycoprotein)이 숙주의 수용체(receptor)에 결합해요","캡시드가 세포를 빠져나갈 때 출아(budding)로 외피가 생겨요"]],
+  ["숙주 범위(host range)에 따른 분류",["동물 바이러스(animal virus)","식물 바이러스(plant virus)","박테리오파지(bacteriophage, phage): 세균을 감염시키는 복합 캡시드 바이러스","파지의 머리(head)에 DNA가 들어 있고, 꼬리(tail piece)가 숙주에 붙어 DNA를 주입해요"]]
+ ]],
+ ["26.2 복제: 숙주 세포 안에서만",[
+  ["기본 원리",["절대 세포내 기생체(obligate intracellular parasite): 숙주 세포 안에서만 증식할 수 있어요","숙주 범위(host range): 감염시킬 수 있는 숙주 세포의 제한된 범위","숙주의 효소(enzyme), 리보솜(ribosome), tRNA, 아미노산(amino acid), ATP를 빌려 써요","과정: 침입·탈피(entry & uncoating) → 복제·전사(replication, transcription) → 캡시드 단백질 합성 → 자가 조립(self-assembly) → 방출(exit)"]],
+  ["용균성 주기(lytic cycle)",["1. 부착(attachment): 꼬리 섬유(tail fiber)가 숙주에 붙음","2. 침입(entry): 파지 DNA가 들어가고 숙주 DNA는 분해됨","3. 합성(synthesis): 파지 유전체와 단백질 합성","4. 조립(assembly): 머리, 꼬리, 꼬리 섬유 조립","5. 방출(release): 세포가 터지면서(lysis) 새 파지가 나옴","독성 파지(virulent phage): 용균성 주기만 하는 파지"]],
+  ["용원성 주기(lysogenic cycle)",["파지 DNA가 세균 염색체(bacterial chromosome)에 끼어듦 = 프로파지(prophage)","세균이 분열할 때마다 프로파지도 같이 복제돼요","감염된 세균이 많아지지만 숙주는 죽지 않아요","환경 신호(environmental signal)가 오면 프로파지가 빠져나와 용균성 주기로 바뀌어요","온건성 파지(temperate phage): 두 주기를 모두 쓰는 파지"]],
+  ["세균의 방어",["표면 단백질(surface protein) 돌연변이: 파지가 알아보지 못하게 바뀜","제한효소(restriction enzyme): GAATTC 같은 특정 서열에서 외부 DNA를 자름","크리스퍼(CRISPR): clustered regularly interspaced short palindromic repeats","스페이서(spacer): 예전에 감염됐던 파지의 DNA 조각 = 기억","카스 단백질(Cas protein): 같은 파지가 다시 들어오면 그 DNA를 자름"]],
+  ["동물 바이러스 분류",["두 가지 기준: DNA인가 RNA인가? 단일가닥(single-stranded)인가 이중가닥(double-stranded)인가?","(+)ssRNA 바이러스: 유전체가 바로 mRNA라서 즉시 번역돼요","(−)ssRNA 바이러스: 유전체가 주형(template)이라 mRNA를 먼저 만들어야 해요","레트로바이러스(retrovirus): 역전사효소(reverse transcriptase)로 RNA → DNA"]],
+  ["외피 바이러스(enveloped virus)",["당단백질(glycoprotein)이 소포체(ER)에서 만들어져 숙주 세포막에 박혀요","RNA 주형으로 유전체를 복제해요","새 바이러스가 막에 싸여 출아(budding)로 나가요"]],
+  ["레트로바이러스와 HIV",["HIV: 똑같은 RNA 가닥 2개 + 역전사효소(reverse transcriptase)","바이러스 RNA → RNA-DNA 혼성체(hybrid) → 이중가닥 DNA","숙주 염색체에 삽입됨 = 프로바이러스(provirus), 영구적으로 남아요","숙주의 RNA 중합효소(RNA polymerase)가 프로바이러스를 전사해요","만들어진 RNA는 mRNA(바이러스 단백질용)와 새 유전체(genome) 두 가지로 쓰여요","프로파지(prophage): 세균 염색체에 삽입, 빠져나올 수 있음 / 프로바이러스(provirus): 동물 염색체에 삽입, 절대 안 나감","에이즈(AIDS): 후천성 면역결핍 증후군(acquired immunodeficiency syndrome)"]]
+ ]],
+ ["26.3 병원체: 바이러스와 프리온",[
+  ["치료와 예방",["백신(vaccine): 특정 바이러스 질병을 예방해요","항생제(antibiotics)는 바이러스에 효과가 없어요","항바이러스제(antiviral drug): 치료는 돕지만 완치는 못 해요"]],
+  ["신종 바이러스(emerging virus)",["신종 바이러스(emerging virus): 갑자기 나타난 바이러스","HIV: 약 3,500만 명 사망, 2020년 감염자 3,800만 명","에볼라(Ebola): 출혈열(hemorrhagic fever), 2014년 유행병(epidemic)으로 2016년까지 11,000명 넘게 사망","에볼라 2026: 콩고민주공화국(DRC)에서 시작해 주변국으로 확산 중","지카(Zika): 모기 매개(mosquito-borne), 1947년 우간다에서 처음 발견, 2015년 브라질 대유행, 신경세포를 감염시켜 태아 뇌 발달에 위험","사스(SARS-CoV): 환자 8,098명, 사망 774명","메르스(MERS-CoV): 환자 2,494명, 사망 858명","코로나19(COVID-19, SARS-CoV-2): 환자 7억 7,100만 명, 사망 696만 명 이상"]],
+  ["신종 바이러스가 생기는 경로",["1. 기존 바이러스의 돌연변이(mutation)","2. 작고 고립된 인구 집단에서 퍼져 나옴","3. 다른 동물에서 넘어옴: 신종 인간 질병의 75%"]],
+  ["유행병 · 범유행 · 풍토병",["유행병(epidemic): 특정 지역에서 크게 번진 발병 (2014 에볼라)","범유행(pandemic): 전 세계로 퍼진 유행병 (코로나19, 1918 스페인 독감)","풍토병(endemic): 특정 집단에 늘 있는 병 (H1N2)"]],
+  ["인플루엔자 A(influenza A)",["조류, 돼지, 말, 사람을 감염시켜요","표면 단백질: 헤마글루티닌(hemagglutinin, H) + 뉴라미니다아제(neuraminidase, N)","H1N1: 1918 스페인 독감(Spanish Flu), 2009 신종플루(Swine Flu)","H2N2: 1957 아시아 독감(Asian Flu)","H3N2: 1968 홍콩 독감(Hong Kong Flu)","H5N1: 2004 조류독감(Bird Flu)","H7N7: 동물→사람 전파(zoonotic) 가능성이 특이하게 높음","H1N2: 사람, 돼지, 조류에 풍토병(endemic)"]],
+  ["바이러스 확산 요인",["외딴 지역에 새 도로가 나면 확산이 늘어요","살충제(insecticide)와 모기장(mosquito net)으로 예방할 수 있어요","기후 변화(climate change)로 모기 서식 범위가 넓어질 수 있어요"]],
+  ["식물 바이러스(plant virus)",["2,000가지가 넘고 잎·열매 반점, 성장 저해, 꽃·뿌리 손상을 일으켜요","대부분 RNA 유전체(RNA genome)를 가져요","수평 전파(horizontal transmission): 손상된 세포벽(cell wall)으로 외부에서 들어옴","수직 전파(vertical transmission): 부모에게서 물려받음"]],
+  ["프리온(prion)",["프리온(prion): 핵산 없는 감염성 단백질(proteinaceous infectious agent), 느리게 작용하고 거의 파괴되지 않아요","정상 PrP(cellular PrP): 모든 포유류가 만들고, 알파 나선(α-helix)이 많아요","프리온 PrP(prion PrP): 아미노산 서열은 같은데 베타 병풍(β-sheet)이 많아요","프리온 PrP가 정상 PrP를 다시 접어서 프리온으로 바꿈 → 응집체(aggregate)가 쌓여요","질병: 양의 스크래피(scrapie), 광우병(mad cow disease), 크로이츠펠트-야콥병(Creutzfeldt-Jakob disease)"]]
+ ]]
+]],
+41:["Chemical Signals in Animals","신호 종류 → 반응 경로 → 내분비샘별 호르몬",[
+ ["41.1 신호 분자와 수용체",[
+  ["신호 전달 방식 5가지",["내분비(endocrine): 호르몬이 혈액을 타고 멀리 있는 표적세포(target cell)로 감","측분비(paracrine): 가까운 주변 세포에 작용","자가분비(autocrine): 분비한 세포 자신에게 작용","시냅스 신호(synaptic): 신경전달물질(neurotransmitter)이 시냅스를 건너감","신경내분비(neuroendocrine): 신경분비세포(neurosecretory cell)가 신경호르몬(neurohormone)을 혈액으로 분비"]],
+  ["페로몬(pheromone)",["페로몬(pheromone): 환경으로 분비해서 같은 종끼리 소통하는 화학물질","먹이까지 가는 길 표시, 영역(territory) 표시","포식자(predator) 경고, 짝 유인(attracting mates)"]],
+  ["호르몬의 화학적 분류",["폴리펩타이드(polypeptide): 인슐린(insulin), 수용성(water-soluble)","스테로이드(steroid): 코르티솔(cortisol), 지용성(lipid-soluble)","아민(amine): 에피네프린(epinephrine)은 수용성, 티록신(thyroxine)은 지용성"]],
+  ["반응 경로",["수용성 호르몬(water-soluble): 세포막 수용체(plasma membrane receptor)에 결합 → 신호전달 경로(signal transduction) → 세포질 반응 또는 유전자 조절","지용성 호르몬(lipid-soluble): 막을 통과 → 세포질(cytoplasm)이나 핵(nucleus)의 수용체에 결합 → 유전자 조절(gene regulation)"]],
+  ["한 호르몬, 여러 반응",["표적세포마다 수용체(receptor)나 신호전달 경로가 다르면 반응이 달라져요","에피네프린(epinephrine): 투쟁-도피 반응(fight-or-flight)","간: 글리코겐 분해(glycogen breakdown), β 수용체","장 혈관: 수축(constrict), α 수용체","골격근 혈관: 확장(dilate), β 수용체"]],
+  ["내분비샘 vs 외분비샘",["내분비샘(endocrine gland): 관이 없음(ductless), 예: 갑상샘(thyroid), 부갑상샘(parathyroid), 정소(testes), 난소(ovaries)","외분비샘(exocrine gland): 관(duct)이 있음, 예: 침샘(salivary gland)","주요 내분비샘: 시상하부(hypothalamus), 송과샘(pineal), 뇌하수체(pituitary), 갑상샘, 부갑상샘, 부신(adrenal), 이자(pancreas), 생식소"]]
+ ]],
+ ["41.2 피드백과 신경계 협력",[
+  ["단순 경로",["단순 내분비 경로(simple endocrine): 십이지장(duodenum) pH가 낮아짐 → S세포 → 세크레틴(secretin) → 이자가 중탄산염(bicarbonate) 분비","단순 신경내분비 경로(simple neuroendocrine): 아기가 젖을 빪 → 시상하부 → 옥시토신(oxytocin) → 젖 분비"]],
+  ["혈당 조절",["혈당이 높음 → 이자 β세포 → 인슐린(insulin) → 세포가 포도당 흡수, 간에 글리코겐 저장 → 혈당 내려감","혈당이 낮음 → 이자 α세포 → 글루카곤(glucagon) → 간이 글리코겐 분해 → 혈당 올라감","서로 반대로 작용하는 길항 호르몬(antagonistic hormones)"]],
+  ["피드백(feedback)",["음성 피드백(negative feedback): 처음 자극을 줄여서 과도한 반응을 막음, 대부분의 호르몬","양성 피드백(positive feedback): 자극을 더 키움, 예: 분만 때 옥시토신, 젖 분비"]],
+  ["뇌하수체 후엽(posterior pituitary)",["시상하부(hypothalamus)가 연장된 부분","시상하부의 신경분비세포가 만든 호르몬이 축삭(axon)을 따라 내려와 분비돼요","항이뇨호르몬(ADH) → 신장 세뇨관(kidney tubules), 물 재흡수","옥시토신(oxytocin) → 유선(mammary glands), 자궁 근육(uterine muscles)"]],
+  ["뇌하수체 전엽(anterior pituitary)",["시상하부의 방출·억제 호르몬(releasing/inhibiting hormone)이 문맥(portal vessels)을 타고 와서 조절해요","FSH, LH → 정소 또는 난소, 자극 호르몬(tropic)","TSH → 갑상샘(thyroid), 자극 호르몬","ACTH → 부신 피질(adrenal cortex), 자극 호르몬","프로락틴(prolactin) → 유선, 비자극(nontropic)","MSH → 멜라닌세포(melanocyte), 비자극","성장호르몬(GH) → 간, 뼈 등, 자극 + 비자극 둘 다"]],
+  ["갑상샘 호르몬 연쇄(thyroid cascade)",["갑상샘 호르몬이 떨어짐 → 시상하부가 TRH 분비","TRH → 전엽이 TSH(갑상샘자극호르몬, thyrotropin) 분비","TSH → 갑상샘이 T3, T4 분비","T3/T4가 TRH와 TSH 분비를 막음 = 음성 피드백(negative feedback)","갑상샘 호르몬은 몸에서 만드는 유일한 요오드(iodine) 함유 분자","요오드 부족 → 갑상샘 호르몬 낮음 → TSH 계속 높음 → 갑상샘종(goiter)"]],
+  ["갑상샘 질환",["저하증(hypothyroidism): 피로, 추위 탐, 건조한 피부, 변비, 체중 증가, 우울","항진증(hyperthyroidism): 떨림(tremor), 빠른 심박, 더위 못 견딤, 땀, 체중 감소"]],
+  ["성장호르몬(growth hormone, GH)",["전엽에서 분비, 자극(tropic) + 비자극(nontropic) 효과","간이 인슐린 유사 성장인자(IGFs)를 분비 → 뼈와 연골 성장","과다: 거인증(gigantism), 결핍: 왜소증(dwarfism)"]]
+ ]],
+ ["41.3 항상성 · 발생 · 행동",[
+  ["혈중 칼슘 조절",["혈중 Ca²⁺가 낮음 → 부갑상샘호르몬(parathyroid hormone, PTH) 분비","PTH: 뼈에서 Ca²⁺ 방출, 신장에서 Ca²⁺ 재흡수","PTH가 비타민 D(vitamin D)를 활성화 → 장에서 Ca²⁺ 흡수","칼시토닌(calcitonin, 갑상샘): Ca²⁺를 낮춤"]],
+  ["부신(adrenal): 스트레스 반응",["부신 수질(adrenal medulla): 에피네프린(epinephrine), 노르에피네프린(norepinephrine), 신경 자극으로 분비","단기 스트레스: 글리코겐 → 포도당, 혈압 상승, 호흡 증가, 대사율 증가","부신 피질(adrenal cortex): ACTH의 자극을 받음","당질코르티코이드(glucocorticoid, cortisol): 단백질·지방 → 포도당, 면역 억제","무기질코르티코이드(mineralocorticoid, aldosterone): Na⁺과 물 보유, 혈압 상승","부신 피질 = 장기 스트레스"]],
+  ["성호르몬(sex hormones)",["안드로겐(androgen), 에스트로겐(estrogen), 프로게스테론(progesterone): 주로 생식소(gonad)에서 만듦","세 가지 모두 남녀에게 다 있고 비율만 달라요","XY 배아: 정소 → 테스토스테론(testosterone)이 볼프관(Wolffian duct)을 수정관(vas deferens)·정낭(seminal vesicle)으로 발달시킴","+ 뮐러관 억제 호르몬(AMH)이 뮐러관(Müllerian duct)을 퇴화시킴","남성 호르몬이 없으면 여성으로 발달: 자궁(uterus), 수란관(oviduct)"]],
+  ["내분비 교란물질(endocrine disruptor)",["DES(diethylstilbestrol): 1938–1971년 임산부에게 처방된 합성 에스트로겐","DES를 먹은 산모의 딸: 유산, 생식기 구조 이상, 자궁경부암·질암 위험 증가","EDC: 내분비 교란 화학물질(endocrine disrupting chemical)"]],
+  ["생체 리듬(biological rhythms)",["송과샘(pineal gland) → 멜라토닌(melatonin)","밤에 분비되어 수면과 생체 리듬을 조절해요"]]
+ ]]
+]],
+46:["Development in Animals","수정 → 난할 → 낭배 형성 → 기관 형성 → 세포 운명",[
+ ["46.1 수정과 난할",[
+  ["성게 수정 순서",["수정(fertilization): 반수체(haploid) 난자 + 정자 → 이배체(diploid) 접합자(zygote)","1. 정자가 젤리층(jelly coat)에 닿음","2. 첨체 반응(acrosomal reaction): 첨체(acrosome)의 가수분해효소(hydrolytic enzyme)가 젤리층을 녹이고, 액틴으로 첨체 돌기(acrosomal process)가 뻗음","3. 난황막(vitelline layer)의 정자 결합 수용체(sperm-binding receptor)에 붙음","4. 세포막이 융합하고 정자 핵이 들어감","5. 빠른 다정자 수정 차단(fast block to polyspermy): 막 탈분극(depolarization), Na⁺ 유입","6. 피층 반응(cortical reaction): Ca²⁺ 파동 → 피층 과립(cortical granule) 분비 → 수정막(fertilization envelope) 형성 = 느린 차단(slow block)"]],
+  ["난자 활성화(egg activation)",["난자 세포질의 Ca²⁺가 급격히 증가","세포 호흡(cellular respiration)과 단백질 합성(protein synthesis) 속도 증가","활성화에 필요한 단백질과 mRNA는 난자에 이미 들어 있어요","정자 핵과 난자 핵이 합쳐지고 분열 시작"]],
+  ["포유류 수정",["체내 수정(internal fertilization)","정자가 여포세포(follicle cell)층을 지나 투명대(zona pellucida, 난자의 세포외 기질)에 도달","정자가 결합하면 피층 반응이 일어남","느린 편: 첫 분열이 결합 후 12–36시간 뒤"]],
+  ["난할(cleavage)",["난할(cleavage): 성장 없이 빠르게 일어나는 세포분열","할구(blastomere): 난할로 생긴 세포","포배(blastula): 속이 빈 공 모양 배아","포배강(blastocoel): 포배 안의 액체로 찬 공간","개구리: 2세포기 → 4세포기 → 8세포기 → 포배"]],
+  ["극성과 몸의 축",["동물극(animal pole): 난황(yolk)이 적음 / 식물극(vegetal pole): 난황이 많음","포유류 난자에는 이런 극성이 없어요","세 개의 축: 앞뒤(anterior-posterior), 등배(dorsal-ventral), 좌우(left-right)","피층 회전(cortical rotation) → 정자 들어온 곳 반대편에 회색신월환(gray crescent) = 미래의 등쪽(dorsal)"]]
+ ]],
+ ["46.2 형태 형성",[
+  ["형태 형성(morphogenesis)",["난할이 끝나면 분열 속도가 느려지고 정상 세포주기로 돌아와요","낭배 형성(gastrulation): 포배 표면 세포가 안쪽으로 이동","기관 형성(organogenesis): 기관이 만들어짐"]],
+  ["낭배 형성(gastrulation) 개요",["포배 → 세 배엽을 가진 낭배(gastrula), 원시 소화관(primitive gut)이 생김","외배엽(ectoderm): 표피, 신경계","중배엽(mesoderm): 척삭, 근육, 골격, 혈액","내배엽(endoderm): 소화관 내벽, 간, 폐","성게: 식물극에서 함입(invagination)"]],
+  ["개구리 낭배 형성",["회색신월환이 있던 등쪽에서 시작","원구 등쪽 입술(dorsal lip of blastopore)에서 함입(invagination)이 시작돼요","말려 들어가기(involution): 표면 세포가 안으로 → 내배엽, 중배엽","표면에 남은 세포 → 외배엽","원장(archenteron)이 커지고 포배강은 줄어듦, 난황 마개(yolk plug)"]],
+  ["닭 낭배 형성",["위층(epiblast)과 아래층(hypoblast)","위층 세포가 가운데로 모여 원시선(primitive streak)을 통해 안으로 들어감","아래층(hypoblast)은 난황낭 연결부를 만들지만 배아 자체는 안 됨"]],
+  ["사람 낭배 형성",["난황이 아주 적어요","배반포(blastocyst) = 사람의 포배","내세포괴(inner cell mass) → 배아가 됨","영양막(trophoblast) → 착상(implantation) 시작, 융모막 형성, 배아는 안 됨","착상 후 배외막(extraembryonic membrane)이 생김"]],
+  ["배외막(extraembryonic membranes)",["양막류(amniote): 조류, 파충류, 포유류","융모막(chorion): 기체 교환(gas exchange)","양막(amnion): 양수(amniotic fluid)를 감쌈","난황낭(yolk sac): 난황을 감쌈, 태반 포유류에서는 혈구를 만듦","요막(allantois): 노폐물 처리(waste disposal) + 기체 교환"]],
+  ["신경관 형성(neurulation)",["등쪽 중배엽(dorsal mesoderm) → 척삭(notochord)","척삭이 위쪽 외배엽을 유도(induction) → 신경판(neural plate)","신경판이 접혀서 신경관(neural tube) → 중추신경계(CNS, 뇌와 척수)","신경능 세포(neural crest cells): 몸 곳곳으로 이동 → 신경, 치아 일부, 두개골","체절(somite): 척삭 옆의 중배엽 덩어리","척삭은 태어나기 전에 사라지지만 추간판(disks between vertebrae) 일부가 됨"]],
+  ["닭 · 곤충의 기관 형성",["닭의 초기 기관 형성은 개구리와 비슷해요","56시간 배아: 주요 기관의 원기(rudiment)가 보임","무척추동물(invertebrate)은 몸 구조가 달라서 기관 형성도 달라요"]],
+  ["세포골격(cytoskeleton)",["동물(식물은 아님)의 형태 형성에는 세포 이동이 있어요","미세소관(microtubule): 세포를 등배 방향으로 길게 늘림","액틴 미세섬유(actin filament): 세포 꼭대기를 조여 쐐기 모양 → 신경판이 접힘","수렴 신장(convergent extension): 조직이 좁고 길어짐, 위족(lamellipodia)으로 세포가 기어감"]],
+  ["세포자멸사(apoptosis)",["세포자멸사(apoptosis): 예정된 세포 죽음(programmed cell death)","필요 이상으로 만들어진 뉴런을 제거","올챙이 꼬리처럼 초기에만 쓰이는 구조를 없앰"]]
+ ]],
+ ["46.3 세포 운명 결정",[
+  ["결정 vs 분화",["결정(determination): 세포의 운명이 정해지는 과정","분화(differentiation): 그 결과 구조와 기능이 특화되는 것","모든 세포는 같은 유전체(genome)를 갖고, 발현하는 유전자가 달라서 세포 종류가 달라져요"]],
+  ["두 가지 원리",["1. 세포질 결정인자(cytoplasmic determinants): 초기 난할 때 세포마다 다르게 나뉘어서 세포가 달라짐","2. 유도(induction): 세포끼리 상호작용해서 유전자 발현을 바꿈"]],
+  ["운명 지도(fate map)",["운명 지도(fate map): 배아의 각 부분이 무엇이 될지 그린 지도","개구리: 배엽의 계통을 포배 세포까지 추적","멍게(tunicate): 할구에 염료를 주입해서 추적","예쁜꼬마선충(C. elegans): 모든 세포의 계통(cell lineage)이 밝혀짐"]],
+  ["P 과립(P granules)",["예쁜꼬마선충에서 생식세포(germ cell) 운명을 정하는 RNA+단백질 복합체","첫 분열 전에 뒤쪽(posterior)으로 이동","분열할 때마다 가장 뒤쪽 세포로 들어감","세포질 결정인자(cytoplasmic determinant) 역할"]],
+  ["축 형성(axis formation)",["좌우대칭(bilateral symmetry): 등배 축과 앞뒤 축은 비대칭, 좌우는 거의 대칭","개구리 앞뒤 축(anterior-posterior): 난자 형성(oogenesis) 때 정해짐","개구리 등배 축(dorsal-ventral): 수정 때 피층 회전으로 정해짐"]],
+  ["발생 능력 제한",["전능성(totipotent): 모든 세포 종류가 될 수 있음, 보통 접합자만 해당","슈페만 실험: 회색신월환이 없는 쪽 → 배쪽 세포 덩어리(belly piece)","포유류: 8세포기까지 전능성 유지","조직별 운명은 후기 낭배(late gastrula) 때 고정"]],
+  ["형성체(organizer)",["슈페만과 망골드(Spemann & Mangold): 원구 등쪽 입술(dorsal lip of blastopore)을 다른 낭배에 이식","두 번째 낭배 형성 → 2차 배아(secondary embryo)가 생김","주변 조직이 척삭, 신경관을 만들도록 유도(induction)","등쪽에서 BMP-4를 억제해서 작용해요"]],
+  ["사지 형성(limb formation)",["패턴 형성(pattern formation): 공간적 조직이 만들어짐","위치 정보(positional information): 세포가 몸의 축에서 어디 있는지 알려주는 분자 신호","사지싹(limb bud)에서 시작","정단 외배엽 능선(AER): 근위-원위(proximal-distal) 성장","극성화 활성 부위(ZPA): 뒤쪽에 있고 앞뒤(anterior-posterior) 축을 정함","앞쪽에 ZPA를 하나 더 이식하면 손가락이 거울상(mirror image)으로 중복"]],
+  ["섬모(cilia)와 세포 운명",["운동성 섬모(motile cilia): 기도 상피세포, 정자 편모(flagella)","일차 섬모(monocilia, primary cilia): 세포당 하나, 신호를 받는 안테나","카르타게너 증후군(Kartagener's syndrome): 섬모가 움직이지 않음","→ 정자 운동 불가, 부비동·기관지 감염, 내장 역위(situs inversus)"]]
+ ]]
+]],
+47:["Animal Defenses Against Infection","선천 면역 → 적응 면역 → 체액성/세포성 → 면역 질환",[
+ ["47.1 선천 면역(innate immunity)",[
+  ["두 가지 면역",["병원체(pathogen): 세균(bacteria), 바이러스(virus), 곰팡이(fungi), 기생충(parasite)","선천 면역(innate immunity): 모든 동물, 즉시 작동, 비특이적(nonspecific)","적응 면역(adaptive immunity, 후천 면역 acquired immunity): 척추동물만, 느림, 특이성(specificity)·다양성(diversity)·기억(memory)"]],
+  ["1. 물리적 장벽(physical barriers)",["피부(skin), 상피(epithelium)","점막(mucous membranes) → 점액(mucus)"]],
+  ["2. 화학적 방어(chemical defenses)",["항균 펩타이드·단백질(antimicrobial peptides)","리소자임(lysozyme): 세균 세포벽 분해","인터페론(interferon): 바이러스 방어","보체계(complement system): 약 30가지 단백질"]],
+  ["3. 세포 방어(cellular defenses)",["식세포(phagocyte): 호중구(neutrophil), 대식세포(macrophage), 수지상세포(dendritic cell)","톨 유사 수용체(TLR): 병원체의 공통 분자를 인식","식세포 작용(phagocytosis): 위족(pseudopodia)이 감쌈 → 세포내 섭취(endocytosis) → 액포(vacuole) → 리소좀(lysosome)과 융합 → 파괴 → 잔해 방출"]],
+  ["4. 염증 반응(inflammatory response, 척추동물)",["비만세포(mast cell)가 히스타민(histamine)과 사이토카인(cytokine) 분비","모세혈관(capillary) 확장, 항균 펩타이드 유입","호중구(neutrophil)가 모여서 병원체를 먹음","급성 염증(acute) vs 만성 염증(chronic)"]],
+  ["5. 자연살해세포(NK cell, 척추동물)",["정상 세포는 표면에 class I MHC를 내놓아요","암세포나 감염된 세포는 이걸 잃음 → NK 세포가 공격"]],
+  ["선천 면역 회피",["바깥 피막(capsule)이 인식과 식세포 작용을 방해","폐렴구균(Streptococcus pneumoniae) → 폐렴(pneumonia)","결핵균(Mycobacterium tuberculosis) → 결핵(TB), 매년 100만 명 이상 사망"]]
+ ]],
+ ["47.2 적응 면역: 항원 수용체",[
+  ["특징",["자기-비자기 구별(self-nonself discrimination)","다양성(diversity), 특이성(specificity), 기억(memory)"]],
+  ["림프구(lymphocyte)",["T세포(T cell): 가슴샘(thymus)에서 성숙","B세포(B cell): 골수(bone marrow)에서 성숙","사이토카인(cytokine): 면역세포끼리 주고받는 신호 단백질","항원(antigen): B세포나 T세포의 반응을 일으키는 물질","항원 결정기(epitope): 항원에서 수용체가 실제로 붙는 작은 부분"]],
+  ["B세포 수용체 / 항체(antibody)",["Y자 모양: 중쇄(heavy chain) 2개 + 경쇄(light chain) 2개","이황화 결합(disulfide bond)이 사슬을 묶어서 구조를 안정화","가변 부위(variable region, V): 항원 결합 부위(antigen-binding site), 분자당 2개","불변 부위(constant region, C): 항체 종류(class)와 작용 방식 결정","온전한 항원에 결합, 분비형 = 항체(immunoglobulin)"]],
+  ["T세포 수용체(TCR)",["서로 다른 사슬 2개(α, β)","가변 부위(V)와 불변 부위(C), 결합 부위 1개","MHC 위에 올려진 항원 조각(antigen fragment)에만 결합"]],
+  ["MHC",["MHC: 주조직적합성 복합체(major histocompatibility complex)","Class I MHC: 거의 모든 유핵세포(nucleated cell) → 세포독성 T세포(cytotoxic T cell)가 인식","Class II MHC: 수지상세포, 대식세포, B세포 → 보조 T세포(helper T cell)가 인식"]],
+  ["적응 면역의 4가지 특성",["엄청난 다양성(diversity): DNA 무작위 재배열(rearrangement)로 생김","자기 관용(self-tolerance): 자기 반응 세포는 세포자멸사(apoptosis)로 죽거나 기능을 잃음","활성화 후 증식: 클론 선택(clonal selection) → 효과세포(effector cell) + 기억세포(memory cell)","면역 기억(immunological memory): 2차 반응(secondary response)이 더 빠르고 강함"]]
+ ]],
+ ["47.3 체액성 · 세포성 면역",[
+  ["두 가지 반응",["체액성 면역(humoral immune response): 항체가 혈액과 림프(lymph)에서 작용","세포성 면역(cell-mediated immune response): T세포가 감염된 세포를 직접 제거","보조 T세포(helper T cell)가 사이토카인으로 둘 다 도와요"]],
+  ["B세포 반응",["항원 + 보조 T세포 + 사이토카인으로 활성화","클론 선택(clonal selection) → 형질세포(plasma cell, 항체 분비) + 기억 B세포"]],
+  ["항체의 기능",["항체는 직접 죽이지 않고 표시만 해요","중화(neutralization): 바이러스 표면 단백질이나 독소(toxin)를 막음","옵소닌화(opsonization): 세균을 덮어서 식세포 작용 촉진","보체 활성화(complement activation) → 막 공격 복합체(membrane attack complex) → 세포 용해(lysis)","항체 종류: IgM, IgG, IgA, IgE, IgD"]],
+  ["세포독성 T세포(cytotoxic T cell)",["Class I MHC + 항원 조각을 인식","퍼포린(perforin)으로 구멍을 뚫고 그랜자임(granzyme)을 넣어 세포자멸사 유도"]],
+  ["면역화(immunization)",["2차 면역 반응을 이용해요","백신(vaccine): 비활성 독소, 죽거나 약화된 병원체, 미생물 단백질 유전자","능동 면역(active immunity): 자기 몸이 반응, 기억세포 생김","수동 면역(passive immunity): 항체를 받기만 함 (태반, 모유)"]],
+  ["면역 거부(immune rejection)",["수혈하거나 이식한 세포가 공격받을 수 있어요","MHC가 최대한 비슷한 공여자를 골라요","면역억제제(immunosuppressant) 복용","혈액형(blood groups): ABO 항원"]]
+ ]],
+ ["47.4 면역 이상",[
+  ["알레르기(allergy)",["알레르겐(allergen)에 대한 과민 반응(hypersensitive response)","꽃가루 알레르기(hay fever): 형질세포가 꽃가루에 맞는 IgE 분비","다시 노출되면 비만세포(mast cell)의 IgE에 붙어 히스타민(histamine) 분비"]],
+  ["자가면역 질환(autoimmune disease)",["자기 관용(self-tolerance)이 깨져서 자기 몸을 공격","루푸스(lupus), 류마티스 관절염(rheumatoid arthritis), 제1형 당뇨(type 1 diabetes), 다발성 경화증(multiple sclerosis)"]],
+  ["면역결핍(immunodeficiency)",["선천성(inborn): 유전적·발달상 결함","후천성(acquired): 화학적·생물학적 요인으로 나중에 생김","에이즈(AIDS): HIV 때문"]],
+  ["운동 · 스트레스",["적당한 운동은 면역을 좋게 해요","심리적 스트레스(stress)는 호르몬·신경·면역계 상호작용을 흐트러뜨려요","충분한 휴식이 중요해요"]],
+  ["병원체의 면역 회피",["항원 변이(antigenic variation): 트리파노소마(Trypanosoma brucei, 아프리카 수면병)가 표면 항원 결정기를 계속 바꿔서 파도처럼 늘어남","잠복(latency): 단순포진 바이러스(herpes simplex)가 증상 없이 숨어 있음","HIV: 보조 T세포(helper T cell)를 공격"]],
+  ["암과 면역",["사람 암의 15–20%가 바이러스와 관련","HPV 백신(2006): 자궁경부암(cervical cancer) 예방","B형 간염 백신(hepatitis B, 1986): 간암(liver cancer) 예방"]]
+ ]]
+]]
+};
+let mc=0;
+const leaf=(s,q)=>{let r=s;if(q){const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"ig");r=r.replace(re,m=>"\u0001"+m+"\u0002")}
+  let t=esc(r);const i=t.indexOf(": ");if(i>0&&i<80)t=`<b>${t.slice(0,i)}</b>${t.slice(i)}`;
+  t=t.replace(/\(([^()]*[A-Za-z][^()]*)\)/g,'<span class="en">($1)</span>');
+  return t.replace(/\u0001/g,"<mark>").replace(/\u0002/g,"</mark>")};
+function mnode(n,d){
+  if(typeof n==="string")return `<li data-s="${esc(n.toLowerCase())}"><div class="lf">${leaf(n)}</div></li>`;
+  return `<li data-s="${esc(n[0].toLowerCase())}"><details${d===0?" open":""}><summary>${esc(n[0])}</summary><ul>${n[1].map(c=>mnode(c,d+1)).join("")}</ul></details></li>`;
+}
+function mRender(){
+  $("mch").innerHTML=[[0,"전체"],...Object.keys(CH).map(c=>[+c,"Ch."+c])].map(([c,l])=>`<button class="chip" data-c="${c}" aria-pressed="${mc==c}">${l}</button>`).join("");
+  $("mapBox").innerHTML=Object.keys(MAP).filter(c=>!mc||c==mc).map(c=>{const [t,s,br]=MAP[c];
+    return `<section class="mroot"><h2>${esc(t)}<span>Ch.${c}</span></h2><p>${esc(s)}</p><ul class="tree">${br.map(b=>mnode(b,0)).join("")}</ul></section>`}).join("");
+  mSearch();
+}
+function mSearch(){
+  const q=$("msq").value.trim().toLowerCase();
+  const walk=li=>{
+    const kids=[...li.querySelectorAll(":scope>details>ul>li")];
+    let any=false;for(const k of kids)if(walk(k))any=true;
+    const self=!!q&&li.dataset.s.includes(q);
+    const lf=li.querySelector(":scope>.lf");
+    if(lf){lf.dataset.o=lf.dataset.o||lf.textContent;lf.innerHTML=leaf(lf.dataset.o,self?q:"")}
+    const vis=!q||self||any;li.classList.toggle("hide",!vis);
+    const det=li.querySelector(":scope>details");
+    if(det&&q){det.open=any||self;if(self&&!any)det.querySelectorAll("li").forEach(x=>x.classList.remove("hide"))}
+    return self||any;
+  };
+  document.querySelectorAll(".tree>li").forEach(walk);
+  document.querySelectorAll(".mroot").forEach(r=>r.classList.toggle("hide",!!q&&!r.querySelector(".tree>li:not(.hide)")));
+}
+$("mch").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;mc=+b.dataset.c;mRender()});
+$("msq").addEventListener("input",()=>{if(!$("msq").value)mRender();else mSearch()});
+$("mOpen").onclick=()=>document.querySelectorAll("#mapBox details").forEach(d=>d.open=true);
+$("mClose").onclick=()=>document.querySelectorAll("#mapBox details").forEach(d=>d.open=false);
+
+/* ===== 탭 ===== */
+const TABS={quiz:"pQuiz",words:"pWords",map:"pMap"};
+function tab(name){
+  if(!TABS[name])name="quiz";
+  for(const k in TABS)$(TABS[k]).classList.toggle("hide",k!==name);
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.tab===name));
+  if(name==="words"){wTop();wCard()}
+}
+document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;
+  tab(t.dataset.tab);try{if(location.hash!=="#"+t.dataset.tab)location.hash=t.dataset.tab}catch(err){}});
+window.addEventListener("hashchange",()=>tab(location.hash.slice(1)));
+wBuild();wTop();mRender();tab(location.hash.slice(1));
+
+window.claude?.hot?.snapshot?.(()=>({cfg}));
+const boot=d=>{if(d&&d.cfg)cfg=d.cfg;stats()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
