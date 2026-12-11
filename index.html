@@ -236,6 +236,7 @@ kbd{font:12px "Inter Tight",sans-serif;border:1px solid var(--line);border-radiu
     <button class="chip" id="wvCard" aria-pressed="true">카드로 외우기</button>
     <button class="chip" id="wvList" aria-pressed="false">목록 보기</button>
     <button class="chip" id="wDir" aria-pressed="false">영어 가리기</button>
+    <button class="chip" id="wAbbr" aria-pressed="false">약자만</button>
     <button class="chip" id="wShuf">섞기</button>
   </div>
   <div id="wCardBox">
@@ -750,13 +751,172 @@ const V=[
 [47,"allergen","an antigen that triggers an allergy"],
 [47,"autoimmune disease","condition in which the immune system turns against the body's own molecules"],
 [47,"antigenic variation","pathogen changing its epitope expression to evade immunity"],
-[47,"latency","inactive state of a virus within the host"]
+[47,"latency","inactive state of a virus within the host"],
+[26, "TMV", "tobacco mosaic virus; rod-shaped plant RNA virus (15 × 300 nm)", ["tobacco mosaic virus"], "a"],
+[26, "HIV", "human immunodeficiency virus; retrovirus that causes AIDS", ["human immunodeficiency virus"], "a"],
+[26, "AIDS", "acquired immunodeficiency syndrome; disease caused by HIV", ["acquired immunodeficiency syndrome"], "a"],
+[26, "CRISPR", "clustered regularly interspaced short palindromic repeats", ["clustered regularly interspaced short palindromic repeats"], "a"],
+[41, "EDC", "endocrine disrupting chemical; interferes with hormone pathways", ["endocrine disrupting chemical", "endocrine disruptor"], "a"],
+[41, "DES", "diethylstilbestrol; synthetic estrogen given 1938–1971, an endocrine disruptor", ["diethylstilbestrol"], "a"],
+[41, "TRH", "thyrotropin-releasing hormone; hypothalamus → anterior pituitary", ["thyrotropin-releasing hormone"], "a"],
+[41, "FSH", "follicle-stimulating hormone; anterior pituitary → testes or ovaries", ["follicle-stimulating hormone", "follicle stimulating hormone"], "a"],
+[41, "LH", "luteinizing hormone; anterior pituitary → testes or ovaries", ["luteinizing hormone"], "a"],
+[41, "MSH", "melanocyte-stimulating hormone; anterior pituitary → melanocytes", ["melanocyte-stimulating hormone"], "a"],
+[41, "GH", "growth hormone; anterior pituitary, tropic and nontropic effects", ["growth hormone"], "a"],
+[41, "IGF", "insulin-like growth factor; released by liver in response to GH", ["insulin-like growth factor", "igfs"], "a"],
+[41, "PTH", "parathyroid hormone; raises blood calcium", ["parathyroid hormone"], "a"],
+[41, "AMH", "anti-Müllerian hormone; causes the Müllerian (female) duct to regress", ["anti-mullerian hormone", "anti-müllerian hormone"], "a"],
+[41, "T3", "triiodothyronine; thyroid hormone with three iodine atoms", ["triiodothyronine"], "a"],
+[41, "T4", "thyroxine (tetraiodothyronine); thyroid hormone with four iodine atoms", ["thyroxine", "tetraiodothyronine"], "a"],
+[41, "cAMP", "cyclic AMP; second messenger in water-soluble hormone pathways (e.g., epinephrine)", ["cyclic amp", "cyclic adenosine monophosphate"], "a"],
+[41, "CRH", "corticotropin-releasing hormone; hypothalamus → stimulates ACTH release", ["corticotropin-releasing hormone"], "a"],
+[46, "AER", "apical ectodermal ridge; limb bud region for proximal-distal growth", ["apical ectodermal ridge"], "a"],
+[46, "ZPA", "zone of polarizing activity; posterior limb bud region for anterior-posterior axis", ["zone of polarizing activity"], "a"],
+[46, "BMP-4", "bone morphogenetic protein 4; ventral signal inhibited by the organizer on the dorsal side", ["bmp4", "bone morphogenetic protein 4"], "a"],
+[46, "CNS", "central nervous system; brain and spinal cord, formed from the neural tube", ["central nervous system"], "a"],
+[46, "ICM", "inner cell mass; cells of the blastocyst that form the embryo", ["inner cell mass"], "a"],
+[47, "TCR", "T cell receptor; two chains (α, β), binds antigen fragments on MHC", ["t cell receptor"], "a"],
+[47, "BCR", "B cell receptor; Y-shaped, 2 heavy + 2 light chains, binds intact antigen", ["b cell receptor"], "a"],
+[47, "TLR", "Toll-like receptor; innate receptor for molecules common to pathogens", ["toll-like receptor"], "a"],
+[47, "NK cell", "natural killer cell; attacks cells lacking class I MHC", ["natural killer cell", "nk"], "a"],
+[47, "Ig", "immunoglobulin; another name for antibody", ["immunoglobulin"], "a"],
+[47, "IgG", "immunoglobulin G; most abundant antibody in blood, crosses the placenta", ["immunoglobulin g"], "a"],
+[47, "IgM", "immunoglobulin M; first antibody made in a primary response (pentamer)", ["immunoglobulin m"], "a"],
+[47, "IgA", "immunoglobulin A; antibody in secretions such as saliva, tears, breast milk", ["immunoglobulin a"], "a"],
+[47, "IgE", "immunoglobulin E; binds mast cells, triggers histamine release in allergy", ["immunoglobulin e"], "a"],
+[47, "IgD", "immunoglobulin D; antigen receptor on naive B cells", ["immunoglobulin d"], "a"],
+[47, "MAC", "membrane attack complex; complement pore that lyses foreign cells", ["membrane attack complex"], "a"],
+[47, "APC", "antigen-presenting cell; dendritic cells, macrophages, B cells with class II MHC", ["antigen-presenting cell", "antigen presenting cell"], "a"],
+[47, "CD4", "accessory protein on helper T cells that binds class II MHC", ["cd4 protein"], "a"],
+[47, "CD8", "accessory protein on cytotoxic T cells that binds class I MHC", ["cd8 protein"], "a"],
+[47, "V region", "variable region; antigen-binding part of an antibody or TCR", ["variable region"], "a"],
+[47, "C region", "constant region; part determining antibody class and effector function", ["constant region"], "a"],
+[47, "HLA", "human leukocyte antigen; the human MHC", ["human leukocyte antigen"], "a"],
+[47, "HPV", "human papillomavirus; linked to cervical cancer, vaccine 2006", ["human papillomavirus"], "a"],
+[47, "HBV", "hepatitis B virus; can trigger liver cancer, vaccine 1986", ["hepatitis b virus"], "a"],
+[47, "TB", "tuberculosis; caused by Mycobacterium tuberculosis", ["tuberculosis"], "a"],
+[47, "SLE", "systemic lupus erythematosus; autoimmune disease (lupus)", ["systemic lupus erythematosus", "lupus"], "a"],
+[47, "RA", "rheumatoid arthritis; autoimmune disease of the joints", ["rheumatoid arthritis"], "a"],
+[47, "MS", "multiple sclerosis; autoimmune disease of the nervous system", ["multiple sclerosis"], "a"],
+[47, "HSV", "herpes simplex virus; shows latency", ["herpes simplex virus"], "a"],
+[47, "WBC", "white blood cell (leukocyte)", ["white blood cell", "leukocyte"], "a"],
+[26, "virion", "a complete virus particle outside a host cell", []],
+[26, "nucleic acid", "DNA or RNA; the genetic material inside the capsid", []],
+[26, "glycoprotein", "protein with sugar chains; on viral envelopes it binds host receptors", ["glycoproteins"]],
+[26, "budding", "process by which an enveloped virus exits wrapped in host membrane", []],
+[26, "uncoating", "removal of the capsid after a virus enters the cell", []],
+[26, "self-assembly", "spontaneous assembly of nucleic acid and capsomeres into new viruses", ["self assembly"]],
+[26, "lysis", "bursting of the host cell, releasing new phages", ["lyse"]],
+[26, "tail fiber", "phage structure that attaches to receptors on the bacterial surface", ["tail fibers"]],
+[26, "spacer", "sequence between CRISPR repeats derived from previously infecting phage DNA", []],
+[26, "DNA virus", "a virus whose genome is DNA", []],
+[26, "RNA virus", "a virus whose genome is RNA; most plant viruses", []],
+[26, "zoonosis", "a disease transmitted from other animals to humans", ["zoonotic disease"]],
+[26, "hemorrhagic fever", "often fatal illness with bleeding, caused by Ebola virus", []],
+[26, "antiviral drug", "drug that helps treat but does not cure viral infections", ["antiviral"]],
+[26, "antibiotic", "drug that kills bacteria but has no effect on viruses", ["antibiotics"]],
+[26, "influenza", "virus with H and N subtypes; type A causes flu epidemics", ["flu"]],
+[41, "target cell", "a cell that has receptors for a particular hormone", []],
+[41, "receptor", "protein that binds a specific signaling molecule", []],
+[41, "signal transduction", "relay of a signal from a membrane receptor to a cellular response", ["signal transduction pathway"]],
+[41, "neurosecretory cell", "neuron that secretes hormones into the blood", []],
+[41, "neurotransmitter", "chemical released at a synapse to signal a target cell", []],
+[41, "water-soluble hormone", "hormone that binds a plasma membrane receptor (polypeptides, most amines)", ["hydrophilic hormone"]],
+[41, "lipid-soluble hormone", "hormone that crosses the membrane and binds receptors in the cytoplasm or nucleus", ["hydrophobic hormone"]],
+[41, "steroid", "lipid-soluble hormone derived from cholesterol (cortisol, sex hormones)", ["steroid hormone"]],
+[41, "polypeptide hormone", "water-soluble hormone made of amino acid chains (insulin)", ["peptide hormone"]],
+[41, "amine hormone", "hormone derived from a single amino acid (epinephrine, thyroxine)", []],
+[41, "homeostasis", "maintenance of a stable internal environment", []],
+[41, "antagonistic hormones", "hormones with opposite effects, such as insulin and glucagon", []],
+[41, "fight-or-flight response", "stress response driven by epinephrine", ["fight or flight"]],
+[41, "secretin", "hormone from the duodenum that stimulates the pancreas to release bicarbonate", []],
+[41, "pancreas", "organ whose α and β cells secrete glucagon and insulin", []],
+[41, "thyroid gland", "gland that secretes T3, T4, and calcitonin", ["thyroid"]],
+[41, "parathyroid gland", "glands that secrete PTH to raise blood calcium", ["parathyroid glands", "parathyroid"]],
+[41, "pineal gland", "brain gland that secretes melatonin", []],
+[41, "adrenal medulla", "inner adrenal region; secretes epinephrine for short-term stress", []],
+[41, "adrenal cortex", "outer adrenal region; secretes corticosteroids for long-term stress", []],
+[41, "glucocorticoid", "adrenal cortex hormone such as cortisol that raises blood glucose", ["glucocorticoids"]],
+[41, "mineralocorticoid", "adrenal cortex hormone such as aldosterone that regulates salt and water", ["mineralocorticoids"]],
+[41, "norepinephrine", "adrenal medulla hormone acting with epinephrine in short-term stress", ["noradrenaline"]],
+[41, "goiter", "enlarged thyroid caused by iodine deficiency", ["goitre"]],
+[41, "hypothyroidism", "too little thyroid hormone; fatigue, feeling cold, weight gain", []],
+[41, "hyperthyroidism", "too much thyroid hormone; tremor, heat intolerance, weight loss", []],
+[41, "gigantism", "condition caused by excess growth hormone", []],
+[41, "dwarfism", "condition caused by lack of growth hormone", []],
+[41, "androgen", "male sex hormone such as testosterone", ["androgens"]],
+[41, "estrogen", "female sex hormone such as estradiol", ["estrogens"]],
+[41, "progesterone", "sex hormone that prepares and maintains the uterus", []],
+[41, "testosterone", "androgen from the testis that develops the Wolffian duct", []],
+[41, "gonad", "sex organ (testis or ovary) that produces gametes and sex hormones", ["gonads"]],
+[41, "Wolffian duct", "embryonic male duct that becomes the vas deferens and seminal vesicle", ["wolffian"]],
+[41, "Müllerian duct", "embryonic female duct that becomes the uterus and oviduct", ["mullerian duct"]],
+[46, "fertilization", "fusion of haploid egg and sperm to form a diploid zygote", []],
+[46, "polyspermy", "fertilization of an egg by more than one sperm", []],
+[46, "acrosomal reaction", "release of acrosome enzymes that digest the jelly coat", ["acrosome reaction"]],
+[46, "fast block to polyspermy", "membrane depolarization that prevents additional sperm fusion within seconds", ["fast block"]],
+[46, "slow block to polyspermy", "fertilization envelope formed by the cortical reaction", ["slow block"]],
+[46, "cortical granule", "vesicle under the egg membrane whose contents form the fertilization envelope", ["cortical granules"]],
+[46, "egg activation", "rise in metabolism triggered by Ca²⁺ after fertilization", []],
+[46, "animal pole", "pole of the egg with less yolk", []],
+[46, "vegetal pole", "pole of the egg with more yolk", []],
+[46, "yolk", "stored nutrients in the egg", []],
+[46, "gray crescent", "region opposite sperm entry exposed by cortical rotation; future dorsal side", []],
+[46, "cortical rotation", "rotation of the egg surface after fertilization that forms the gray crescent", []],
+[46, "gastrula", "three-layered embryo formed by gastrulation", []],
+[46, "germ layers", "ectoderm, mesoderm, and endoderm", ["germ layer", "embryonic germ layers"]],
+[46, "invagination", "inward folding of a cell sheet", []],
+[46, "involution", "rolling of surface cells into the embryo during frog gastrulation", []],
+[46, "dorsal lip of the blastopore", "site where frog gastrulation begins; acts as the organizer", ["dorsal lip", "dorsal lip of blastopore"]],
+[46, "yolk plug", "yolk-filled cells visible in the blastopore of a late frog gastrula", []],
+[46, "epiblast", "upper layer of the chick or human embryo that forms the embryo", []],
+[46, "hypoblast", "lower layer that forms extraembryonic structures, not the embryo", []],
+[46, "implantation", "embedding of the blastocyst into the uterine lining", []],
+[46, "extraembryonic membranes", "chorion, amnion, yolk sac, and allantois", ["extraembryonic membrane"]],
+[46, "organogenesis", "formation of organs from the germ layers", []],
+[46, "neurulation", "formation of the neural tube", []],
+[46, "neural plate", "thickened ectoderm induced by the notochord that becomes the neural tube", []],
+[46, "somite", "block of mesoderm beside the notochord", ["somites"]],
+[46, "lamellipodium", "sheetlike extension used in cell crawling", ["lamellipodia"]],
+[46, "fate map", "diagram showing what each region of an early embryo will become", []],
+[46, "cell lineage", "the line of descent of a cell from the zygote", []],
+[46, "P granules", "RNA-protein complexes that determine germ cell fate in C. elegans", ["p granule"]],
+[46, "germ cell", "specialized cell that gives rise to sperm or eggs", ["germ cells"]],
+[46, "pattern formation", "development of spatial organization of tissues and organs", []],
+[46, "limb bud", "bump of tissue from which a vertebrate limb develops", ["limb buds"]],
+[46, "primary cilium", "nonmotile monocilium that acts as an antenna for signals", ["monocilium", "monocilia"]],
+[46, "Kartagener's syndrome", "immotile cilia causing immotile sperm, infections, and situs inversus", ["kartageners syndrome"]],
+[47, "barrier defense", "physical barriers such as skin and mucous membranes", ["barrier defenses"]],
+[47, "mucus", "sticky secretion of mucous membranes that traps microbes", []],
+[47, "inflammatory response", "histamine-triggered dilation of capillaries and recruitment of phagocytes", ["inflammation"]],
+[47, "mast cell", "cell that releases histamine during inflammation and allergy", []],
+[47, "pseudopodium", "cellular extension that surrounds a pathogen during phagocytosis", ["pseudopodia"]],
+[47, "lysosome", "organelle with enzymes that destroy engulfed pathogens", []],
+[47, "capsule (bacterial)", "outer layer that helps bacteria avoid recognition and phagocytosis", ["capsule"]],
+[47, "T cell", "lymphocyte that matures in the thymus", ["t lymphocyte"]],
+[47, "B cell", "lymphocyte that matures in bone marrow and makes antibodies", ["b lymphocyte"]],
+[47, "thymus", "organ where T cells mature", []],
+[47, "bone marrow", "tissue where B cells mature", []],
+[47, "antigen receptor", "receptor on a B or T cell that binds a specific antigen", []],
+[47, "antigen-binding site", "region formed by variable regions where an antigen binds", ["antigen binding site"]],
+[47, "antigen presentation", "display of antigen fragments on MHC molecules", []],
+[47, "effector cell", "activated lymphocyte that acts immediately against antigen", ["effector cells"]],
+[47, "primary immune response", "first response to an antigen, slower and weaker", []],
+[47, "secondary immune response", "faster, stronger response on re-exposure due to memory cells", []],
+[47, "immunological memory", "ability to respond faster to a previously encountered antigen", []],
+[47, "granzyme", "enzyme from cytotoxic T cells that triggers apoptosis", ["granzymes"]],
+[47, "immunization", "artificially introducing antigens to create immune memory", ["vaccination"]],
+[47, "immune rejection", "attack on transplanted or transfused cells", ["rejection"]],
+[47, "immunosuppressant", "drug that suppresses the immune system to prevent rejection", ["immunosuppressive drug"]],
+[47, "immunodeficiency", "inborn or acquired defect in immune defenses", []],
+[47, "hypersensitivity", "exaggerated immune response, as in allergy", []],
+[47, "anaphylactic shock", "life-threatening whole-body allergic reaction", ["anaphylaxis"]]
 ];
 
 const HOT=/MHC|histocompat|feedback|signal|crine|T cell|B cell|lymphocyte|disulfide|variable|constant|heavy chain|light chain|antibod|immunoglobulin|jelly|vitelline|acrosom|polyspermy|lytic|lysogen|epidemic|pandemic|endemic|phage|hormone|pituitary|TSH|TRH|insulin|glucagon/i;
 const vm=V.map((x,i)=>{const others=shuffle(V.filter(y=>y[0]==x[0]&&y!==x)).slice(0,4).map(y=>y[1]);
-  return {id:"v"+i,t:"m",v:1,c:x[0],q:"Which term matches this definition?\n“"+x[2]+"”",o:[x[1],...others],a:0,e:x[1]+" = "+x[2],hot:1}});
-const vf=V.map((x,i)=>({id:"w"+i,t:"f",v:1,c:x[0],q:x[2]+" → ___",a:[x[1],...(x[3]||[])],e:x[1],hot:1}));
+  return {id:"v:"+x[1],t:"m",v:1,c:x[0],q:"Which term matches this definition?\n“"+x[2]+"”",o:[x[1],...others],a:0,e:x[1]+" = "+x[2],hot:1}});
+const vf=V.map((x,i)=>({id:"w:"+x[1],t:"f",v:1,c:x[0],q:x[2]+" → ___",a:[x[1],...(x[3]||[])],e:x[1],hot:1}));
 const Q=[...M.map((x,i)=>({id:"m"+i,t:"m",c:x[0],q:x[1],o:x[2],a:x[3],e:x[4]})),...F.map((x,i)=>({id:"f"+i,t:"f",c:x[0],q:x[1],a:x[2],e:x[3]})),
   ...SA.map((x,i)=>({id:"s"+i,t:"s",c:x[0],q:x[1],a:x[2],e:"",hot:1})),...vm,...vf];
 for(const x of Q)if(!x.hot)x.hot=x.c==26||HOT.test(x.q+" "+(x.o||x.a).join(" ")+" "+x.e)?1:0;
@@ -766,6 +926,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const KEY="bio2quiz-v1";
 let db={seen:{},wrong:[]};
 try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&r.seen)db=r}catch(e){}
+for(const k in db.seen)if(!byId[k])delete db.seen[k];db.wrong=db.wrong.filter(k=>byId[k]);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
 let cfg={chs:[26,41,46,47],mode:"mix",n:10,hot:1};
 const modeOk=x=>({mix:true,mcq:x.t=="m"&&!x.v,fill:x.t=="f"&&!x.v,essay:x.t=="s",vocab:!!x.v})[cfg.mode];
@@ -915,18 +1076,18 @@ document.addEventListener("keydown",e=>{
 const KO={"capsid":"캡시드 (바이러스 단백질 껍질)","capsomere":"캡소미어 (캡시드 소단위)","viral envelope":"바이러스 외피","bacteriophage":"박테리오파지 (세균을 감염시키는 바이러스)","host range":"숙주 범위","obligate intracellular parasite":"절대 세포내 기생체","lytic cycle":"용균성 주기","lysogenic cycle":"용원성 주기","virulent phage":"독성 파지","temperate phage":"온건성 파지","prophage":"프로파지 (세균 염색체에 삽입된 파지 DNA)","provirus":"프로바이러스 (동물 염색체에 삽입된 바이러스 DNA)","retrovirus":"레트로바이러스","reverse transcriptase":"역전사효소","restriction enzyme":"제한효소","CRISPR-Cas system":"크리스퍼-카스 시스템 (세균의 적응 면역)","emerging virus":"신종 바이러스","epidemic":"유행병 (지역적 대유행)","pandemic":"범유행 (세계적 대유행)","endemic":"풍토병","prion":"프리온 (감염성 단백질)","vaccine":"백신","horizontal transmission":"수평 전파","vertical transmission":"수직 전파","hemagglutinin":"헤마글루티닌 (H)","neuraminidase":"뉴라미니다아제 (N)",
 "hormone":"호르몬","endocrine signaling":"내분비 신호","paracrine signaling":"측분비 (주변분비) 신호","autocrine signaling":"자가분비 신호","synaptic signaling":"시냅스 신호","neuroendocrine signaling":"신경내분비 신호","neurohormone":"신경호르몬","pheromone":"페로몬","endocrine gland":"내분비샘","exocrine gland":"외분비샘","negative feedback":"음성 피드백","positive feedback":"양성 피드백","tropic hormone":"자극 (향성) 호르몬","hypothalamus":"시상하부","posterior pituitary":"뇌하수체 후엽","anterior pituitary":"뇌하수체 전엽","portal vessels":"문맥 (시상하부-전엽 혈관)","insulin":"인슐린","glucagon":"글루카곤","TSH":"갑상샘자극호르몬","ACTH":"부신피질자극호르몬","growth hormone":"성장호르몬","parathyroid hormone":"부갑상샘호르몬","calcitonin":"칼시토닌","ADH":"항이뇨호르몬","oxytocin":"옥시토신","prolactin":"프로락틴 (젖분비호르몬)","melatonin":"멜라토닌","epinephrine":"에피네프린 (아드레날린)","cortisol":"코르티솔 (당질코르티코이드)","aldosterone":"알도스테론 (무기질코르티코이드)","thyroid hormone":"갑상샘호르몬 (T3, T4)","endocrine disruptor":"내분비 교란물질","anti-Müllerian hormone":"뮐러관 억제 호르몬 (AMH)",
 "zygote":"접합자 (수정란)","acrosome":"첨체","jelly coat":"젤리층","vitelline layer":"난황막","cortical reaction":"피층 반응","fertilization envelope":"수정막","zona pellucida":"투명대","cleavage":"난할","blastomere":"할구","blastula":"포배","blastocoel":"포배강","gastrulation":"낭배 형성","archenteron":"원장 (원시 소화관)","blastopore":"원구","ectoderm":"외배엽","mesoderm":"중배엽","endoderm":"내배엽","primitive streak":"원시선","blastocyst":"배반포","inner cell mass":"내세포괴","trophoblast":"영양막","chorion":"융모막","amnion":"양막","allantois":"요막","yolk sac":"난황낭","amniote":"양막류","notochord":"척삭","neural tube":"신경관","neural crest":"신경능","induction":"유도","apoptosis":"세포자멸사 (예정된 세포 죽음)","determination":"결정","differentiation":"분화","cytoplasmic determinants":"세포질 결정인자","totipotent":"전능성","organizer":"형성체 (오거나이저)","positional information":"위치 정보","apical ectodermal ridge":"정단 외배엽 능선 (AER)","zone of polarizing activity":"극성화 활성 부위 (ZPA)","situs inversus":"내장 역위 (좌우 반전)","morphogenesis":"형태 형성","convergent extension":"수렴 신장",
-"innate immunity":"선천 면역","adaptive immunity":"적응 (후천) 면역","pathogen":"병원체","lysozyme":"리소자임","interferon":"인터페론","complement system":"보체계","phagocytosis":"식세포 작용","Toll-like receptor":"톨 유사 수용체 (TLR)","histamine":"히스타민","natural killer cell":"자연살해세포 (NK 세포)","antigen":"항원","epitope":"항원 결정기","antibody":"항체 (면역글로불린)","lymphocyte":"림프구","MHC":"주조직적합성 복합체","heavy chain":"중쇄","light chain":"경쇄","disulfide bond":"이황화 결합","variable region":"가변 부위","constant region":"불변 부위","cytotoxic T cell":"세포독성 T세포","helper T cell":"보조 T세포","plasma cell":"형질세포","memory cell":"기억세포","clonal selection":"클론 선택","cytokine":"사이토카인","humoral immune response":"체액성 면역 반응","cell-mediated immune response":"세포성 면역 반응","neutralization":"중화","opsonization":"옵소닌화","membrane attack complex":"막 공격 복합체 (MAC)","perforin":"퍼포린","self-tolerance":"자기 관용","active immunity":"능동 면역","passive immunity":"수동 면역","allergen":"알레르겐","autoimmune disease":"자가면역 질환","antigenic variation":"항원 변이","latency":"잠복"};
+"innate immunity":"선천 면역","adaptive immunity":"적응 (후천) 면역","pathogen":"병원체","lysozyme":"리소자임","interferon":"인터페론","complement system":"보체계","phagocytosis":"식세포 작용","Toll-like receptor":"톨 유사 수용체 (TLR)","histamine":"히스타민","natural killer cell":"자연살해세포 (NK 세포)","antigen":"항원","epitope":"항원 결정기","antibody":"항체 (면역글로불린)","lymphocyte":"림프구","MHC":"주조직적합성 복합체","heavy chain":"중쇄","light chain":"경쇄","disulfide bond":"이황화 결합","variable region":"가변 부위","constant region":"불변 부위","cytotoxic T cell":"세포독성 T세포","helper T cell":"보조 T세포","plasma cell":"형질세포","memory cell":"기억세포","clonal selection":"클론 선택","cytokine":"사이토카인","humoral immune response":"체액성 면역 반응","cell-mediated immune response":"세포성 면역 반응","neutralization":"중화","opsonization":"옵소닌화","membrane attack complex":"막 공격 복합체 (MAC)","perforin":"퍼포린","self-tolerance":"자기 관용","active immunity":"능동 면역","passive immunity":"수동 면역","allergen":"알레르겐","autoimmune disease":"자가면역 질환","antigenic variation":"항원 변이","latency":"잠복","virion":"비리온 (완전한 바이러스 입자)","nucleic acid":"핵산","glycoprotein":"당단백질","budding":"출아","uncoating":"탈피 (캡시드 제거)","self-assembly":"자가 조립","lysis":"용균 (세포 파열)","tail fiber":"꼬리 섬유","spacer":"스페이서","DNA virus":"DNA 바이러스","RNA virus":"RNA 바이러스","zoonosis":"인수공통감염병","hemorrhagic fever":"출혈열","antiviral drug":"항바이러스제","antibiotic":"항생제","influenza":"인플루엔자 (독감)","target cell":"표적세포","receptor":"수용체","signal transduction":"신호 전달","neurosecretory cell":"신경분비세포","neurotransmitter":"신경전달물질","water-soluble hormone":"수용성 호르몬","lipid-soluble hormone":"지용성 호르몬","steroid":"스테로이드","polypeptide hormone":"폴리펩타이드 호르몬","amine hormone":"아민 호르몬","homeostasis":"항상성","antagonistic hormones":"길항 호르몬","fight-or-flight response":"투쟁-도피 반응","secretin":"세크레틴","pancreas":"이자 (췌장)","thyroid gland":"갑상샘","parathyroid gland":"부갑상샘","pineal gland":"송과샘","adrenal medulla":"부신 수질","adrenal cortex":"부신 피질","glucocorticoid":"당질코르티코이드","mineralocorticoid":"무기질코르티코이드","norepinephrine":"노르에피네프린","goiter":"갑상샘종","hypothyroidism":"갑상샘 기능 저하증","hyperthyroidism":"갑상샘 기능 항진증","gigantism":"거인증","dwarfism":"왜소증","androgen":"안드로겐 (남성호르몬)","estrogen":"에스트로겐 (여성호르몬)","progesterone":"프로게스테론","testosterone":"테스토스테론","gonad":"생식소","Wolffian duct":"볼프관","Müllerian duct":"뮐러관","fertilization":"수정","polyspermy":"다정자 수정","acrosomal reaction":"첨체 반응","fast block to polyspermy":"빠른 다정자 수정 차단","slow block to polyspermy":"느린 다정자 수정 차단","cortical granule":"피층 과립","egg activation":"난자 활성화","animal pole":"동물극","vegetal pole":"식물극","yolk":"난황","gray crescent":"회색신월환","cortical rotation":"피층 회전","gastrula":"낭배","germ layers":"배엽","invagination":"함입","involution":"말려 들어가기 (내전)","dorsal lip of the blastopore":"원구 등쪽 입술 (원구배순)","yolk plug":"난황 마개","epiblast":"배반엽상층","hypoblast":"배반엽하층","implantation":"착상","extraembryonic membranes":"배외막","organogenesis":"기관 형성","neurulation":"신경관 형성","neural plate":"신경판","somite":"체절","lamellipodium":"판상위족","fate map":"운명 지도","cell lineage":"세포 계통","P granules":"P 과립","germ cell":"생식세포","pattern formation":"패턴 형성","limb bud":"사지싹","primary cilium":"일차 섬모","Kartagener's syndrome":"카르타게너 증후군","barrier defense":"장벽 방어","mucus":"점액","inflammatory response":"염증 반응","mast cell":"비만세포","pseudopodium":"위족","lysosome":"리소좀","capsule (bacterial)":"피막 (협막)","T cell":"T세포","B cell":"B세포","thymus":"가슴샘 (흉선)","bone marrow":"골수","antigen receptor":"항원 수용체","antigen-binding site":"항원 결합 부위","antigen presentation":"항원 제시","effector cell":"효과세포 (작동세포)","primary immune response":"1차 면역 반응","secondary immune response":"2차 면역 반응","immunological memory":"면역 기억","granzyme":"그랜자임","immunization":"면역화 (예방접종)","immune rejection":"면역 거부","immunosuppressant":"면역억제제","immunodeficiency":"면역결핍","hypersensitivity":"과민 반응","anaphylactic shock":"아나필락시스 쇼크","TMV":"담배 모자이크 바이러스","HIV":"인간 면역결핍 바이러스","AIDS":"후천성 면역결핍 증후군 (에이즈)","CRISPR":"크리스퍼 (규칙적 간격의 짧은 회문 반복)","EDC":"내분비 교란 화학물질","DES":"디에틸스틸베스트롤 (합성 에스트로겐)","TRH":"갑상샘자극호르몬 방출호르몬","FSH":"여포자극호르몬","LH":"황체형성호르몬","MSH":"멜라닌세포자극호르몬","GH":"성장호르몬","IGF":"인슐린 유사 성장인자","PTH":"부갑상샘호르몬","AMH":"뮐러관 억제 호르몬","T3":"삼요오드티로닌 (갑상샘호르몬)","T4":"티록신 (갑상샘호르몬)","cAMP":"고리형 AMP (2차 전달자)","CRH":"부신피질자극호르몬 방출호르몬","AER":"정단 외배엽 능선","ZPA":"극성화 활성 부위","BMP-4":"골형성단백질 4","CNS":"중추신경계","ICM":"내세포괴","TCR":"T세포 수용체","BCR":"B세포 수용체","TLR":"톨 유사 수용체","NK cell":"자연살해세포","Ig":"면역글로불린 (항체)","IgG":"면역글로불린 G","IgM":"면역글로불린 M","IgA":"면역글로불린 A","IgE":"면역글로불린 E","IgD":"면역글로불린 D","MAC":"막 공격 복합체","APC":"항원제시세포","CD4":"CD4 (보조 T세포 표지)","CD8":"CD8 (세포독성 T세포 표지)","V region":"가변 부위","C region":"불변 부위","HLA":"사람 백혈구 항원 (사람의 MHC)","HPV":"사람 유두종 바이러스","HBV":"B형 간염 바이러스","TB":"결핵","SLE":"전신 홍반성 루푸스","RA":"류마티스 관절염","MS":"다발성 경화증","HSV":"단순포진 바이러스","WBC":"백혈구"};
 const WK="bio2words-v1";
 let WL={};try{WL=JSON.parse(localStorage.getItem(WK)||"{}")||{}}catch(e){}
 const wsave=()=>{try{localStorage.setItem(WK,JSON.stringify(WL))}catch(e){}};
 const LVN=["✕","△","○"];const LVT=["못외움","반정도","다외움"];
-const W=V.map(x=>({c:x[0],t:x[1],d:x[2],k:KO[x[1]]||""}));
+const W=V.map(x=>({c:x[0],t:x[1],d:x[2],k:KO[x[1]]||"",ab:x[4]==="a"||/^[A-Z0-9-]{2,}$/.test(x[1])}));
 const lvOf=w=>WL[w.t]||0;
-let wc={ch:0,bin:-1,view:"card",dir:0,cover:0},deck=[],wi=0,flipped=false;
-function wFiltered(){return W.filter(w=>(!wc.ch||w.c==wc.ch)&&(wc.bin<0||lvOf(w)==wc.bin))}
+let wc={ch:0,bin:-1,view:"card",dir:0,cover:0,ab:0},deck=[],wi=0,flipped=false;
+function wFiltered(){return W.filter(w=>(!wc.ch||w.c==wc.ch)&&(!wc.ab||w.ab)&&(wc.bin<0||lvOf(w)==wc.bin))}
 function wBuild(sh){deck=wFiltered();if(sh)shuffle(deck);wi=0;flipped=false}
 function wTop(){
-  const pool=W.filter(w=>!wc.ch||w.c==wc.ch),n=[0,0,0];pool.forEach(w=>n[lvOf(w)]++);
+  const pool=W.filter(w=>(!wc.ch||w.c==wc.ch)&&(!wc.ab||w.ab)),n=[0,0,0];pool.forEach(w=>n[lvOf(w)]++);
   $("bins").innerHTML=[[-1,"전체",pool.length],[0,"✕",n[0]],[1,"△",n[1]],[2,"○",n[2]]].map(([b,l,c])=>`<button class="bin" data-b="${b}" aria-pressed="${wc.bin==b}"><b>${c}</b><span>${l}</span></button>`).join("");
   $("wstack").innerHTML=pool.length?`<i class="s2" style="width:${n[2]/pool.length*100}%"></i><i class="s1" style="width:${n[1]/pool.length*100}%"></i>`:"";
   $("wch").innerHTML=[[0,"전체 챕터"],...Object.keys(CH).map(c=>[+c,"Ch."+c+" "+CHK[c]])].map(([c,l])=>`<button class="chip" data-c="${c}" aria-pressed="${wc.ch==c}">${esc(l)}</button>`).join("");
@@ -965,6 +1126,7 @@ $("wvCard").onclick=()=>{wc.view="card";$("wvCard").setAttribute("aria-pressed",
 $("wvList").onclick=()=>{wc.view="list";$("wvList").setAttribute("aria-pressed",true);$("wvCard").setAttribute("aria-pressed",false);wCard()};
 $("wDir").onclick=()=>{wc.dir^=1;$("wDir").setAttribute("aria-pressed",!!wc.dir);flipped=false;wCard();if(wc.view=="list")wList()};
 $("wShuf").onclick=()=>{wBuild(true);wCard()};
+$("wAbbr").onclick=()=>{wc.ab^=1;$("wAbbr").setAttribute("aria-pressed",!!wc.ab);wBuild();wTop();wCard()};
 $("wCover").onclick=()=>{wc.cover^=1;$("wCover").setAttribute("aria-pressed",!!wc.cover);wList()};
 $("wcard").onclick=()=>{flipped=!flipped;wCard()};
 $("wlv").addEventListener("click",e=>{const b=e.target.closest("button");if(b)wRate(+b.dataset.l)});
